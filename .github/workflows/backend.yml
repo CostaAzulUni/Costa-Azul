@@ -12,7 +12,7 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: backend
+        working-directory: backend/api
 
     steps:
       - name: Baixar código do repositório
@@ -24,7 +24,7 @@ jobs:
           distribution: "temurin"
           java-version: "25"
           cache: "maven"
-          cache-dependency-path: backend/pom.xml
+          cache-dependency-path: backend/api/pom.xml
 
       - name: Dar permissão de execução ao Maven Wrapper
         run: chmod +x mvnw
