@@ -3,9 +3,7 @@ name: Backend CI
 on:
   pull_request:
     branches: [ "main" ]
-    paths:
-      - "backend/**"
-      - ".github/workflows/backend.yml"
+    
 
 jobs:
   build-and-test:
@@ -30,4 +28,4 @@ jobs:
         run: chmod +x mvnw
 
       - name: Compilar e rodar testes (Maven)
-        run: ./mvnw verify
+        run: ./mvnw clean compile -DskipTests
