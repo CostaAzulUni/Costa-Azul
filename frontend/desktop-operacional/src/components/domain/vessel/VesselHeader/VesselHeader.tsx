@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { Ship } from "lucide-react";
 import { Breadcrumb, type BreadcrumbItem } from "../../../layout/Breadcrumb/Breadcrumb";
 import { Badge } from "../../../ui/Badge/Badge";
 import { Button } from "../../../ui/Button/Button";
@@ -66,7 +67,7 @@ export function VesselHeader({
             <img src={photoUrl} alt={`Foto da embarcação ${name}`} />
           ) : (
             <div className="vessel-header__photo-placeholder">
-              <i className="pi pi-compass" aria-hidden="true" />
+              <Ship size={36} aria-hidden="true" />
               <span className="vessel-header__photo-caption">
                 Substitua pela foto
               </span>

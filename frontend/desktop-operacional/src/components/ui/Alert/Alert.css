@@ -85,6 +85,11 @@
   margin-top: 1px;
 }
 
+.ui-alert__icon svg {
+  width: 1em;
+  height: 1em;
+}
+
 .ui-alert__content {
   display: flex;
   flex-direction: column;

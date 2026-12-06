@@ -175,6 +175,11 @@
   font-size: 16px;
 }
 
+.ui-input__icon svg {
+  width: 1em;
+  height: 1em;
+}
+
 .ui-input__control--sm .ui-input__icon {
   font-size: 14px;
 }
@@ -239,4 +244,8 @@
   line-height: var(--leading-caption); /* 16px */
   color: var(--color-error-500);
   font-weight: 500;
+}
+
+.ui-input__error svg {
+  flex-shrink: 0;
 }

@@ -6,6 +6,7 @@ import {
   type InputHTMLAttributes,
   type ReactNode,
 } from "react";
+import { Check } from "lucide-react";
 import { cx } from "../utils/cx";
 import "./Checkbox.css";
 
@@ -77,7 +78,7 @@ export function Checkbox({
           {...rest}
         />
         <span className="ui-checkbox__box" aria-hidden="true">
-          <i className="ui-checkbox__check pi pi-check" />
+          <Check className="ui-checkbox__check" size={12} strokeWidth={3} aria-hidden="true" />
           <span className="ui-checkbox__dash" />
         </span>
       </span>

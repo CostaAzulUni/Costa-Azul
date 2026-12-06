@@ -1,4 +1,5 @@
 import type { ChangeEvent } from "react";
+import { Layers, Maximize2, Wrench } from "lucide-react";
 import { Input, SectionCard, Select } from "../../../../components";
 import { PROPULSION_TYPE_OPTIONS, type VesselFieldErrors, type VesselFieldKey, type VesselFormData } from "../form";
 
@@ -28,7 +29,7 @@ export function VesselTechnicalInfo({
       <SectionCard
         title="Dimensões e tonelagem"
         subtitle="Medidas principais do casco"
-        icon="pi-sliders-h"
+        icon={<Maximize2 />}
       >
         <div className="vessel-form-grid vessel-form-grid--3cols">
           <Input
@@ -120,7 +121,7 @@ export function VesselTechnicalInfo({
         </div>
       </SectionCard>
 
-      <SectionCard title="Construção e propulsão" icon="pi-wrench">
+      <SectionCard title="Construção e propulsão" icon={<Wrench />}>
         <div className="vessel-form-grid">
           <Input
             id="shipyard"
@@ -169,7 +170,7 @@ export function VesselTechnicalInfo({
       <SectionCard
         title="Estrutura"
         subtitle="Calculado a partir dos conveses e áreas cadastrados depois"
-        icon="pi-sitemap"
+        icon={<Layers />}
       >
         <div className="vessel-form-grid">
           <Input

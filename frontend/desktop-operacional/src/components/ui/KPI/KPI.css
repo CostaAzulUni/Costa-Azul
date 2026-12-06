@@ -52,8 +52,13 @@
   flex-shrink: 0;
   width: 16px;
   height: 16px;
-  font-size: 15px;
+  font-size: 16px;
   color: var(--color-primary-500);
+}
+
+.ui-kpi__icon svg {
+  width: 16px;
+  height: 16px;
 }
 
 .ui-kpi__label {

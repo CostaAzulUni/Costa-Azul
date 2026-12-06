@@ -1,4 +1,5 @@
 import { useRef, type ChangeEvent } from "react";
+import { CloudUpload, FileText, TriangleAlert, X } from "lucide-react";
 import { Badge, IconButton, SectionCard } from "../../../../components";
 
 export interface VesselDocumentsProps {
@@ -35,7 +36,7 @@ export function VesselDocuments({
     <SectionCard
       title="Documentação técnica"
       subtitle="Certificado de classe, plano geral, inscrição e outros documentos"
-      icon="pi-file"
+      icon={<FileText />}
     >
       <div className="vessel-docs-container">
         <input
@@ -53,7 +54,7 @@ export function VesselDocuments({
           onClick={() => docInputRef.current?.click()}
         >
           <span className="vessel-dropzone__icon-box">
-            <i className="pi pi-upload" aria-hidden="true" />
+            <CloudUpload size={18} aria-hidden="true" />
           </span>
           <span className="vessel-dropzone__title">
             Arraste arquivos ou clique para enviar
@@ -68,7 +69,7 @@ export function VesselDocuments({
             <div key={`${doc.name}-${index}`} className="vessel-doc-item">
               <div className="vessel-doc-item__info">
                 <span className="vessel-doc-item__icon-box">
-                  <i className="pi pi-file" aria-hidden="true" />
+                  <FileText size={16} aria-hidden="true" />
                 </span>
                 <div className="vessel-doc-item__meta">
                   <span className="vessel-doc-item__name" title={doc.name}>
@@ -80,7 +81,7 @@ export function VesselDocuments({
                 </div>
               </div>
               <IconButton
-                icon="pi-times"
+                icon={<X />}
                 variant="ghost"
                 size="sm"
                 aria-label={`Remover documento ${doc.name}`}
@@ -92,7 +93,11 @@ export function VesselDocuments({
           <div className="vessel-doc-item vessel-doc-item--recommended">
             <div className="vessel-doc-item__info">
               <span className="vessel-doc-item__icon-box vessel-doc-item__icon-box--muted">
-                <i className="pi pi-file" aria-hidden="true" />
+                {documents.length > 0 ? (
+                  <FileText size={16} aria-hidden="true" />
+                ) : (
+                  <TriangleAlert size={16} aria-hidden="true" />
+                )}
               </span>
               <div className="vessel-doc-item__meta">
                 <span className="vessel-doc-item__name">

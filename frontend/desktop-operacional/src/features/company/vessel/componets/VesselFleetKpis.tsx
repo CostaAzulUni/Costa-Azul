@@ -1,3 +1,4 @@
+import { Navigation, ShieldCheck, Ship, Users } from "lucide-react";
 import { KPI } from "../../../../components";
 import {
   getFleetComplianceKpiPresentation,
@@ -22,7 +23,7 @@ export function VesselFleetKpis({
     >
       <KPI
         label="Embarcações em operação"
-        icon="pi-compass"
+        icon={<Ship />}
         loading={isOverviewLoading}
         value={String(fleetKpis.activeCount)}
         highlightText={`de ${fleetKpis.totalCount} na frota`}
@@ -36,7 +37,7 @@ export function VesselFleetKpis({
 
       <KPI
         label="Viagens em curso"
-        icon="pi-send"
+        icon={<Navigation />}
         loading={isOverviewLoading}
         value="—"
         highlightText="Não integrado"
@@ -46,7 +47,7 @@ export function VesselFleetKpis({
 
       <KPI
         label="Passageiros a bordo"
-        icon="pi-users"
+        icon={<Users />}
         loading={isOverviewLoading}
         value="—"
         highlightText={
@@ -60,7 +61,7 @@ export function VesselFleetKpis({
 
       <KPI
         label="Alertas de conformidade"
-        icon="pi-shield"
+        icon={<ShieldCheck />}
         loading={isOverviewLoading}
         value={String(fleetKpis.totalComplianceAlerts)}
         highlightText={compliancePresentation.highlightText}

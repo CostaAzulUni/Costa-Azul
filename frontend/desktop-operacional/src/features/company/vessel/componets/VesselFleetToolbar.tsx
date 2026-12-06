@@ -1,3 +1,4 @@
+import { Grip, List, Search, X } from "lucide-react";
 import {
   Button,
   FilterChip,
@@ -57,7 +58,7 @@ export function VesselFleetToolbar({
             type="search"
             size="sm"
             placeholder="Buscar por nome ou IMO..."
-            leftIcon="pi-search"
+            leftIcon={<Search />}
             value={searchQuery}
             onChange={(e) => onSearchChange(e.target.value)}
             aria-label="Buscar embarcação por nome ou número IMO"
@@ -120,7 +121,7 @@ export function VesselFleetToolbar({
             onClick={() => onViewModeChange("grid")}
             aria-pressed={viewMode === "grid"}
           >
-            <i className="pi pi-th-large" aria-hidden="true" />
+            <Grip size={15} aria-hidden="true" />
             <span>Grade</span>
           </button>
           <button
@@ -133,7 +134,7 @@ export function VesselFleetToolbar({
             onClick={() => onViewModeChange("list")}
             aria-pressed={viewMode === "list"}
           >
-            <i className="pi pi-list" aria-hidden="true" />
+            <List size={15} aria-hidden="true" />
             <span>Lista</span>
           </button>
         </div>
@@ -150,7 +151,7 @@ export function VesselFleetToolbar({
             {searchQuery.trim() && (
               <FilterChip
                 selected
-                icon="pi-times"
+                icon={<X />}
                 title="Remover filtro de busca"
                 onClick={onClearSearchFilter}
               >
@@ -161,7 +162,7 @@ export function VesselFleetToolbar({
             {statusFilter !== "ALL" && (
               <FilterChip
                 selected
-                icon="pi-times"
+                icon={<X />}
                 title="Remover filtro de status"
                 onClick={() => onStatusFilterChange("ALL")}
               >
@@ -175,7 +176,7 @@ export function VesselFleetToolbar({
             {basePortFilter !== "ALL" && (
               <FilterChip
                 selected
-                icon="pi-times"
+                icon={<X />}
                 title="Remover filtro de porto base"
                 onClick={() => onBasePortFilterChange("ALL")}
               >
@@ -186,7 +187,7 @@ export function VesselFleetToolbar({
             {complianceFilter !== "ALL" && (
               <FilterChip
                 selected
-                icon="pi-times"
+                icon={<X />}
                 title="Remover filtro de conformidade"
                 onClick={() => onComplianceFilterChange("ALL")}
               >

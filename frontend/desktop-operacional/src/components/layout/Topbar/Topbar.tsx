@@ -1,4 +1,5 @@
 import type { ChangeEvent, FormEvent, ReactNode } from "react";
+import { Bell, Settings } from "lucide-react";
 import { Avatar } from "../../ui/Avatar/Avatar";
 import { IconButton } from "../../ui/IconButton/IconButton";
 import { Input } from "../../ui/Input/Input";
@@ -82,12 +83,12 @@ export function Topbar({
         {actions}
 
         {onSettingsClick && (
-          <IconButton icon="pi-cog" aria-label="Configurações" onClick={onSettingsClick} />
+          <IconButton icon={<Settings />} aria-label="Configurações" onClick={onSettingsClick} />
         )}
 
         {onNotificationsClick && (
           <IconButton
-            icon="pi-bell"
+            icon={<Bell />}
             aria-label={
               notificationCount
                 ? `Notificações (${notificationCount} não lidas)`

@@ -5,6 +5,7 @@ import {
   type ReactNode,
 } from "react";
 import { createPortal } from "react-dom";
+import { X } from "lucide-react";
 import { Button, type ButtonVariant } from "../Button/Button";
 import { IconButton } from "../IconButton/IconButton";
 import { cx } from "../utils/cx";
@@ -116,7 +117,7 @@ export function Modal({
           <IconButton
             variant="ghost"
             size="sm"
-            icon="pi-times"
+            icon={<X />}
             aria-label="Fechar janela"
             onClick={onClose}
           />

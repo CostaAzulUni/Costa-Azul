@@ -75,8 +75,8 @@
   color: var(--color-gray-600);
 }
 
-.vessel-header__draft-status i {
-  font-size: 15px;
+.vessel-header__draft-status svg {
+  flex-shrink: 0;
   color: var(--color-gray-500);
 }
 
@@ -584,8 +584,8 @@
   gap: var(--space-2);
 }
 
-.vessel-calculated-card__header i {
-  font-size: 16px;
+.vessel-calculated-card__header svg {
+  flex-shrink: 0;
   color: var(--color-primary-500);
 }
 
@@ -713,8 +713,9 @@
   color: var(--color-success-500);
 }
 
-.vessel-completion-card__icon i {
-  font-size: 34px;
+.vessel-completion-card__icon svg {
+  width: 34px;
+  height: 34px;
 }
 
 .vessel-completion-card__title {
@@ -799,8 +800,9 @@
   color: var(--color-primary-500);
 }
 
-.vessel-completion-step__icon i {
-  font-size: 16px;
+.vessel-completion-step__icon svg {
+  width: 16px;
+  height: 16px;
 }
 
 .vessel-completion-step__title {
@@ -841,8 +843,8 @@
   text-decoration: underline;
 }
 
-.vessel-completion-step__link i {
-  font-size: 12px;
+.vessel-completion-step__link svg {
+  flex-shrink: 0;
 }
 
 .vessel-completion-actions {

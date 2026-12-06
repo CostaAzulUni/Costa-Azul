@@ -79,8 +79,9 @@
   color: var(--color-white);
 }
 
-.vessel-header__photo-placeholder > i {
-  font-size: 36px;
+.vessel-header__photo-placeholder > svg {
+  width: 36px;
+  height: 36px;
   opacity: 0.92;
 }
 
@@ -137,8 +138,16 @@
 }
 
 .vessel-header__meta-icon {
-  font-size: 13px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
   color: var(--color-gray-500);
+}
+
+.vessel-header__meta-icon svg {
+  width: 1em;
+  height: 1em;
 }
 
 /* Números-chave com divisores verticais (Figma #I5932:33344;9:205) */

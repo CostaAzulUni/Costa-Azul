@@ -1,3 +1,4 @@
+import { LoaderCircle, Plus, Search, Ship } from "lucide-react";
 import { Alert, EmptyState } from "../../../../components";
 import type { FleetViewMode } from "../utils";
 
@@ -40,7 +41,7 @@ export function VesselFleetFeedbackStates({
       {/* Estado de Carregamento no modo Grade */}
       {isLoading && !errorMessage && viewMode === "grid" && (
         <div className="vessel-fleet-loading" role="status" aria-live="polite">
-          <i className="pi pi-spin pi-spinner" aria-hidden="true" />
+          <LoaderCircle size={20} aria-hidden="true" />
           <span>Carregando embarcações cadastradas...</span>
         </div>
       )}
@@ -49,11 +50,11 @@ export function VesselFleetFeedbackStates({
       {isEmptyFleet && (
         <div className="vessel-fleet-empty-wrapper">
           <EmptyState
-            icon="pi-compass"
+            icon={<Ship />}
             title="Nenhuma embarcação cadastrada"
             description="Cadastre a primeira embarcação da sua empresa para acompanhar especificações técnicas, capacidade, certificações e viagens."
             actionLabel="Cadastrar embarcação"
-            actionIcon="pi-plus"
+            actionIcon={<Plus />}
             onAction={onCreateVessel}
           />
         </div>
@@ -63,13 +64,13 @@ export function VesselFleetFeedbackStates({
       {isEmptyFilteredSearch && (
         <div className="vessel-fleet-empty-wrapper">
           <EmptyState
-            icon="pi-search"
+            icon={<Search />}
             title="Nenhuma embarcação encontrada"
             description={`Não há embarcações com os filtros atuais (${activeFilterSummaryText}). Ajuste os filtros ou limpe tudo para voltar à lista completa.`}
             secondaryActionLabel="Limpar filtros"
             onSecondaryAction={onClearAllFilters}
             actionLabel="Cadastrar embarcação"
-            actionIcon="pi-plus"
+            actionIcon={<Plus />}
             onAction={onCreateVessel}
           />
         </div>

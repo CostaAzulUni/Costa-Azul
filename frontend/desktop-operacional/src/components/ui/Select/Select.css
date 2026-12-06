@@ -152,22 +152,24 @@
 .ui-select__chevron {
   position: absolute;
   right: var(--space-3);
+  width: 1em;
+  height: 1em;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   color: var(--color-gray-500);
-  font-size: 13px;
+  font-size: 15px;
   pointer-events: none; /* Permite que o clique atravesse o ícone e abra o <select> */
 }
 
 .ui-select__control--sm .ui-select__chevron {
   right: 10px;
-  font-size: 12px;
+  font-size: 14px;
 }
 
 .ui-select__control--lg .ui-select__chevron {
   right: var(--space-4);
-  font-size: 14px;
+  font-size: 16px;
 }
 
 /* ==========================================================================
@@ -190,4 +192,8 @@
   line-height: var(--leading-caption); /* 16px */
   color: var(--color-error-500);
   font-weight: 500;
+}
+
+.ui-select__error svg {
+  flex-shrink: 0;
 }

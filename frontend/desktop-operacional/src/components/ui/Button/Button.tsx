@@ -19,7 +19,7 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   size?: ButtonSize;
   disabled?: boolean;
   type?: "button" | "submit" | "reset";
-  icon?: string | ReactNode;
+  icon?: ReactNode;
   iconPosition?: ButtonIconPosition;
   fullWidth?: boolean;
   children?: ReactNode;
@@ -50,12 +50,6 @@ export function Button({
 
   const renderIcon = () => {
     if (!icon) return null;
-
-    // Aceita tanto o nome do ícone do PrimeIcons em string ("pi-plus") quanto um elemento React customizado
-    if (typeof icon === "string") {
-      const iconClass = icon.startsWith("pi ") ? icon : `pi ${icon}`;
-      return <i className={`ui-button__icon ${iconClass}`} aria-hidden="true" />;
-    }
 
     return (
       <span className="ui-button__icon" aria-hidden="true">

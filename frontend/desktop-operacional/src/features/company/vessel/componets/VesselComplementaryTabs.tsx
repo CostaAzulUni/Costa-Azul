@@ -1,4 +1,14 @@
 import {
+  Calendar,
+  CirclePlus,
+  FileText,
+  FolderOpen,
+  Info,
+  Layers,
+  Navigation,
+  Timer,
+} from "lucide-react";
+import {
   Badge,
   EmptyState,
   FilterChip,
@@ -20,7 +30,7 @@ export function VesselDecksAreasTab({ vessel }: VesselDecksAreasTabProps) {
     <div className="vessel-details-tab-stack">
       <div className="vessel-details-summary-strip">
         <div className="vessel-details-summary-strip__info">
-          <i className="pi pi-info-circle" aria-hidden="true" />
+          <Info size={16} aria-hidden="true" />
           <span>
             O número de conveses (<strong>{vessel.deckCount ?? 0}</strong>),
             cabines (<strong>{vessel.cabinCount ?? 0}</strong>) e áreas (
@@ -37,11 +47,11 @@ export function VesselDecksAreasTab({ vessel }: VesselDecksAreasTabProps) {
       <SectionCard
         title="Conveses e áreas da embarcação"
         subtitle="Listagem de conveses, cabines e áreas comuns/operacionais a bordo."
-        icon="pi-sitemap"
+        icon={<Layers />}
       >
         <EmptyState
           compact
-          icon="pi-clone"
+          icon={<Layers />}
           title="Nenhum convés ou área cadastrada"
           description="A API retornou 0 conveses e 0 áreas para esta embarcação. Ainda não existem endpoints de leitura de conveses e áreas detalhadas disponíveis no backend."
         />
@@ -55,11 +65,11 @@ export function VesselDocumentsDetailTab() {
     <SectionCard
       title="Documentação técnica"
       subtitle="Plantas de arranjo geral, plano de salvatagem e manuais da embarcação."
-      icon="pi-folder"
+      icon={<FileText />}
     >
       <EmptyState
         compact
-        icon="pi-folder-open"
+        icon={<FolderOpen />}
         title="Listagem de documentos não disponível na API"
         description="Os metadados de documentos anexados no cadastro são persistidos na tabela vessel_document, mas ainda não são retornados pelo contrato GET /api/erp/vessels (VesselResponseDTO)."
       />
@@ -80,7 +90,7 @@ export function VesselTripsTab({
     <SectionCard
       title="Viagens da embarcação"
       subtitle="Viagens programadas, em andamento e histórico de travessias."
-      icon="pi-send"
+      icon={<Navigation />}
       actions={
         <div className="vessel-details-chip-group">
           <FilterChip
@@ -109,7 +119,7 @@ export function VesselTripsTab({
     >
       <EmptyState
         compact
-        icon="pi-calendar"
+        icon={<Calendar />}
         title="Nenhuma viagem registrada para esta embarcação"
         description="O módulo de viagens ainda não possui registros vinculados a este navio na API."
       />
@@ -130,7 +140,7 @@ export function VesselHistoryTab({
     <SectionCard
       title="Histórico de alterações"
       subtitle="Eventos auditáveis registrados para esta embarcação."
-      icon="pi-history"
+      icon={<Timer />}
     >
       <div className="vessel-details-timeline">
         <div className="vessel-details-timeline__item">
@@ -138,7 +148,7 @@ export function VesselHistoryTab({
             className="vessel-details-timeline__marker"
             aria-hidden="true"
           >
-            <i className="pi pi-plus-circle" />
+            <CirclePlus size={16} />
           </div>
           <div className="vessel-details-timeline__content">
             <div className="vessel-details-timeline__header">

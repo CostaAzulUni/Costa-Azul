@@ -41,8 +41,9 @@
   font-size: 32px;
 }
 
-.vessel-card__placeholder i {
-  font-size: 32px;
+.vessel-card__placeholder svg {
+  width: 32px;
+  height: 32px;
 }
 
 .vessel-card__status {
@@ -177,7 +178,17 @@
 }
 
 .vessel-card__idle-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 16px;
   color: var(--color-gray-500);
+}
+
+.vessel-card__idle-icon svg {
+  width: 1em;
+  height: 1em;
 }
 
 .vessel-card__footer {

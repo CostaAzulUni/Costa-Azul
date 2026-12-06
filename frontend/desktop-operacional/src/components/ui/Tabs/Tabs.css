@@ -76,7 +76,15 @@
 }
 
 .ui-tabs__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   font-size: 14px;
+}
+
+.ui-tabs__icon svg {
+  width: 1em;
+  height: 1em;
 }
 
 .ui-tabs__count {

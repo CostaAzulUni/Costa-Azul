@@ -262,11 +262,13 @@
 .vessel-details-readiness__icon--ok {
   color: var(--color-success-500);
   margin-top: 2px;
+  flex-shrink: 0;
 }
 
 .vessel-details-readiness__icon--pending {
   color: var(--color-warning-500);
   margin-top: 2px;
+  flex-shrink: 0;
 }
 
 .vessel-details-readiness__texts {
@@ -318,7 +320,8 @@
   color: var(--color-gray-700);
 }
 
-.vessel-details-summary-strip__info i {
+.vessel-details-summary-strip__info svg {
+  flex-shrink: 0;
   color: var(--color-primary-500);
 }
 
@@ -432,9 +435,18 @@
   box-sizing: border-box;
 }
 
-.vessel-details-state-box i {
-  font-size: 20px;
+@keyframes vessel-details-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.vessel-details-state-box svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
   color: var(--color-primary-500);
+  animation: vessel-details-spin 1s linear infinite;
 }
 
 .vessel-details-error-container {
@@ -495,7 +507,7 @@
 
 .vessel-details-edit-bar__icon--error {
   color: var(--color-error-500);
-  font-size: 16px;
+  flex-shrink: 0;
 }
 
 .vessel-details-edit-bar__text--error {
@@ -588,8 +600,9 @@
   padding: var(--space-2);
 }
 
-.vessel-details-delete-modal__photo-placeholder i {
-  font-size: 22px;
+.vessel-details-delete-modal__photo-placeholder svg {
+  width: 22px;
+  height: 22px;
 }
 
 .vessel-details-delete-modal__photo-placeholder span {
@@ -674,9 +687,9 @@
   color: var(--color-gray-700);
 }
 
-.vessel-details-delete-modal__warning i {
+.vessel-details-delete-modal__warning svg {
   color: var(--color-gray-600);
-  font-size: 16px;
+  flex-shrink: 0;
 }
 
 /* Responsividade */
