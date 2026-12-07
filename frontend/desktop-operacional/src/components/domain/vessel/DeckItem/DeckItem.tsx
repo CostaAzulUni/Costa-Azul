@@ -1,4 +1,5 @@
 import type { ButtonHTMLAttributes } from "react";
+import { ChevronRight } from "lucide-react";
 import type { BadgeTone } from "../../../ui/Badge/Badge";
 import { cx } from "../../../ui/utils/cx";
 import "./DeckItem.css";
@@ -75,8 +76,9 @@ export function DeckItem({
         )}
       </span>
 
-      <i
-        className="deck-item__chevron pi pi-chevron-right"
+      <ChevronRight
+        size={16}
+        className="deck-item__chevron"
         aria-hidden="true"
       />
     </button>

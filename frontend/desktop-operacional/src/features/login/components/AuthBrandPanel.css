@@ -170,10 +170,11 @@
   color: rgba(255, 255, 255, 0.8);
 }
 
-.auth-brand__corporate img {
+.auth-brand__corporate svg {
   flex-shrink: 0;
   width: 20px;
   height: 20px;
+  color: var(--color-white);
 }
 
 @media (max-height: 760px) {

@@ -120,6 +120,14 @@
   height: 24px;
 }
 
+.auth-field__icon--mail {
+  color: var(--color-gray-600);
+}
+
+.auth-field__icon--invalid {
+  color: var(--color-error-500);
+}
+
 .auth-field__toggle {
   display: inline-flex;
   align-items: center;
@@ -133,14 +141,6 @@
   background: transparent;
   color: var(--color-gray-700);
   cursor: pointer;
-}
-
-.auth-field__toggle .pi {
-  font-size: 20px;
-}
-
-.auth-field__toggle-icon--invalid {
-  color: var(--color-error-500);
 }
 
 .auth-field__toggle:focus-visible {

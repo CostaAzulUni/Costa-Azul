@@ -54,8 +54,9 @@
     box-shadow 0.15s ease;
 }
 
-.ui-pagination__btn i {
-  font-size: 11px;
+.ui-pagination__btn svg {
+  width: 16px;
+  height: 16px;
 }
 
 .ui-pagination__btn:hover:not(:disabled):not(.ui-pagination__btn--selected) {

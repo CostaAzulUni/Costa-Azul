@@ -1,9 +1,6 @@
 import { useState, type InputHTMLAttributes, type ReactNode } from "react";
+import { Eye, EyeOff, Mail } from "lucide-react";
 import { cx } from "../../../components/ui/utils/cx";
-import eyeIcon from "../assets/eye-outline.svg";
-import eyeErrorIcon from "../assets/eye-outline-error.svg";
-import mailIcon from "../assets/mail-outline.svg";
-import mailErrorIcon from "../assets/mail-outline-error.svg";
 import { EMAIL_MAX_LENGTH } from "../utils/authUtils";
 import "./AuthField.css";
 
@@ -28,7 +25,7 @@ export interface AuthFieldProps
 
 /**
  * Campo de e-mail/senha das telas de autenticação (Figma "Input email/password - large").
- * Usa os ícones Io5 exportados do Figma; a senha tem botão para mostrar/ocultar.
+ * Usa os ícones Lucide do Figma; a senha tem botão para mostrar/ocultar.
  */
 export function AuthField({
   id,
@@ -77,12 +74,14 @@ export function AuthField({
         )}
       >
         {type === "email" && (
-          <img
-            className="auth-field__icon"
-            src={invalid ? mailErrorIcon : mailIcon}
-            alt=""
-            width={24}
-            height={24}
+          <Mail
+            size={24}
+            className={cx(
+              "auth-field__icon",
+              "auth-field__icon--mail",
+              invalid && "auth-field__icon--invalid"
+            )}
+            aria-hidden="true"
           />
         )}
 
@@ -115,20 +114,22 @@ export function AuthField({
             aria-controls={id}
           >
             {isPasswordVisible ? (
-              <i
+              <EyeOff
+                size={24}
                 className={cx(
-                  "pi pi-eye-slash",
-                  invalid && "auth-field__toggle-icon--invalid"
+                  "auth-field__icon",
+                  invalid && "auth-field__icon--invalid"
                 )}
                 aria-hidden="true"
               />
             ) : (
-              <img
-                className="auth-field__icon"
-                src={invalid ? eyeErrorIcon : eyeIcon}
-                alt=""
-                width={24}
-                height={24}
+              <Eye
+                size={24}
+                className={cx(
+                  "auth-field__icon",
+                  invalid && "auth-field__icon--invalid"
+                )}
+                aria-hidden="true"
               />
             )}
           </button>

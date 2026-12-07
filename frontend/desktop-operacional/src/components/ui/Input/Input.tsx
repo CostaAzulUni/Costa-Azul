@@ -4,6 +4,7 @@ import {
   type InputHTMLAttributes,
   type ReactNode,
 } from "react";
+import { CircleX, Eye, EyeOff, Lock, Mail, Search } from "lucide-react";
 import "./Input.css";
 
 export type InputType =
@@ -31,8 +32,8 @@ export interface InputProps
   helperText?: string;
   errorMessage?: string;
   unitSuffix?: string;
-  leftIcon?: string | ReactNode;
-  rightIcon?: string | ReactNode;
+  leftIcon?: ReactNode;
+  rightIcon?: ReactNode;
   fullWidth?: boolean;
 }
 
@@ -77,26 +78,16 @@ export function Input({
   const resolvedLeftIcon =
     leftIcon ??
     (type === "email"
-      ? "pi-envelope"
+      ? <Mail />
       : type === "search"
-        ? "pi-search"
+        ? <Search />
         : undefined);
 
   const renderIconNode = (
-    iconProp: string | ReactNode | undefined,
+    iconProp: ReactNode | undefined,
     extraClass = ""
   ) => {
     if (!iconProp) return null;
-
-    if (typeof iconProp === "string") {
-      const iconClass = iconProp.startsWith("pi ") ? iconProp : `pi ${iconProp}`;
-      return (
-        <i
-          className={`ui-input__icon ${iconClass} ${extraClass}`.trim()}
-          aria-hidden="true"
-        />
-      );
-    }
 
     return (
       <span className={`ui-input__icon ${extraClass}`.trim()} aria-hidden="true">
@@ -178,26 +169,31 @@ export function Input({
             aria-label={showPassword ? "Ocultar senha" : "Mostrar senha"}
             aria-pressed={showPassword}
           >
-            <i
-              className={`pi ${showPassword ? "pi-eye-slash" : "pi-eye"}`}
-              aria-hidden="true"
-            />
+            {showPassword ? (
+              <EyeOff size={18} aria-hidden="true" />
+            ) : (
+              <Eye size={18} aria-hidden="true" />
+            )}
           </button>
         )}
 
         {isReadOnlyField && type !== "password" && (
-          <i
-            className="ui-input__icon pi pi-lock"
+          <span
+            className="ui-input__icon"
             title="Campo somente leitura"
             aria-hidden="true"
-          />
+          >
+            <Lock />
+          </span>
         )}
 
         {hasError && type !== "password" && !isReadOnlyField && !rightIcon && (
-          <i
-            className="ui-input__icon ui-input__icon--error pi pi-exclamation-circle"
+          <span
+            className="ui-input__icon ui-input__icon--error"
             aria-hidden="true"
-          />
+          >
+            <CircleX />
+          </span>
         )}
 
         {!hasError && !isReadOnlyField && (type !== "password" || Boolean(rightIcon)) && renderIconNode(rightIcon)}
@@ -205,7 +201,7 @@ export function Input({
 
       {hasError ? (
         <p id={feedbackId} className="ui-input__error" role="alert">
-          <i className="pi pi-exclamation-circle" aria-hidden="true" />
+          <CircleX size={14} aria-hidden="true" />
           <span>{errorMessage}</span>
         </p>
       ) : (

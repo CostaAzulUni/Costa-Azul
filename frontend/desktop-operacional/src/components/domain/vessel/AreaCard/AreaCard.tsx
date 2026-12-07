@@ -1,4 +1,5 @@
 import type { HTMLAttributes, KeyboardEvent } from "react";
+import { Clock, Compass, Layers, Pencil, Users } from "lucide-react";
 import { Badge } from "../../../ui/Badge/Badge";
 import { Icon, type IconSource } from "../../../ui/Icon/Icon";
 import { IconButton } from "../../../ui/IconButton/IconButton";
@@ -33,7 +34,7 @@ export interface AreaCardProps extends Omit<HTMLAttributes<HTMLElement>, "onClic
 export function AreaCard({
   name,
   category,
-  categoryIcon = "pi-compass",
+  categoryIcon = <Compass />,
   deckLabel,
   capacity,
   operatingHours,
@@ -91,7 +92,7 @@ export function AreaCard({
             <IconButton
               variant="outline"
               size="sm"
-              icon="pi-pencil"
+              icon={<Pencil />}
               aria-label={`Editar área ${name}`}
               onClick={onEdit}
             />
@@ -111,19 +112,19 @@ export function AreaCard({
           <ul className="area-card__meta">
             {deckLabel && (
               <li>
-                <i className="pi pi-sitemap" aria-hidden="true" />
+                <Layers size={14} aria-hidden="true" />
                 <span>{deckLabel}</span>
               </li>
             )}
             {formattedCapacity && (
               <li>
-                <i className="pi pi-users" aria-hidden="true" />
+                <Users size={14} aria-hidden="true" />
                 <span className="font-tabular">{formattedCapacity}</span>
               </li>
             )}
             {operatingHours && (
               <li>
-                <i className="pi pi-clock" aria-hidden="true" />
+                <Clock size={14} aria-hidden="true" />
                 <span className="font-tabular">{operatingHours}</span>
               </li>
             )}

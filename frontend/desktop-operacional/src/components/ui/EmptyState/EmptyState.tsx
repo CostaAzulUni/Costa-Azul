@@ -1,4 +1,5 @@
 import type { HTMLAttributes, ReactNode } from "react";
+import { Inbox, Plus } from "lucide-react";
 import { Button } from "../Button/Button";
 import { Icon, type IconSource } from "../Icon/Icon";
 import { cx } from "../utils/cx";
@@ -27,9 +28,9 @@ export interface EmptyStateProps
 export function EmptyState({
   title,
   description,
-  icon = "pi-inbox",
+  icon = <Inbox />,
   actionLabel,
-  actionIcon = "pi-plus",
+  actionIcon = <Plus />,
   onAction,
   secondaryActionLabel,
   onSecondaryAction,

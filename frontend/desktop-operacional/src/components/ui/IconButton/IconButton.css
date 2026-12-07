@@ -32,8 +32,16 @@
 }
 
 .ui-icon-button__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   font-size: 16px;
   line-height: 1;
+}
+
+.ui-icon-button__icon svg {
+  width: 1em;
+  height: 1em;
 }
 
 .ui-icon-button--sm .ui-icon-button__icon {

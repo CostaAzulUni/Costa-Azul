@@ -1,4 +1,14 @@
 import { useEffect, useId, useMemo, useState } from "react";
+import {
+  ArrowLeft,
+  Building2,
+  Download,
+  Flag,
+  LoaderCircle,
+  Navigation,
+  Pencil,
+  Ship,
+} from "lucide-react";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
 import {Alert,Badge,Button,TabPanel,Toast,VesselHeader,type ToastVariant } from "../../../../components";
 import { deleteVessel, getVesselById, updateVessel, type VesselResponseDTO } from "../../../../services/vesselcreate";
@@ -143,7 +153,7 @@ export function VesselDetails() {
     return (
       <div className="vessel-details-page">
         <div className="vessel-details-state-box" role="status">
-          <i className="pi pi-spin pi-spinner" aria-hidden="true" />
+          <LoaderCircle size={20} aria-hidden="true" />
           <span>Carregando ficha da embarcação...</span>
         </div>
       </div>
@@ -326,19 +336,19 @@ export function VesselDetails() {
         ]}
         meta={[
           {
-            icon: "pi-compass",
+            icon: <Ship />,
             label: `IMO ${vessel.imoNumber || "—"}`,
           },
           {
-            icon: "pi-flag",
+            icon: <Flag />,
             label: `Bandeira: ${formatFlagDisplay(vessel.flag)}`,
           },
           {
-            icon: "pi-id-card",
+            icon: <Navigation />,
             label: `Registro ${vessel.nationalRegistrationNumber || "—"}`,
           },
           {
-            icon: "pi-building",
+            icon: <Building2 />,
             label: vessel.companyName || "Empresa não informada",
           },
         ]}
@@ -374,7 +384,7 @@ export function VesselDetails() {
               type="button"
               variant="ghost"
               size="md"
-              icon="pi-arrow-left"
+              icon={<ArrowLeft />}
               onClick={() => navigate("/vessel")}
             >
               Voltar
@@ -385,7 +395,7 @@ export function VesselDetails() {
                   type="button"
                   variant="secondary"
                   size="md"
-                  icon="pi-download"
+                  icon={<Download />}
                   onClick={handleExportSheet}
                 >
                   Exportar ficha
@@ -394,7 +404,7 @@ export function VesselDetails() {
                   type="button"
                   variant="primary"
                   size="md"
-                  icon="pi-pencil"
+                  icon={<Pencil />}
                   onClick={() => handleStartEdit()}
                 >
                   Editar embarcação
