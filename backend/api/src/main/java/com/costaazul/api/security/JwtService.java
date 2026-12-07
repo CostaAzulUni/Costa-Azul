@@ -21,11 +21,25 @@ import java.util.stream.Collectors;
 @Service
 public class JwtService {
 
-    @Value("${api.security.token.secret:404E635266556A586E3272357538782F413F4428472B4B6250645367566B5970}")
-    private String secretKey;
+    private final String secretKey;
+    private final long jwtExpiration;
 
-    @Value("${api.security.token.expiration:86400000}") // 24 horas por padrão
-    private long jwtExpiration;
+    public JwtService(@Value("${api.security.token.secret}") String secretKey,
+                      @Value("${api.security.token.expiration:86400000}") long jwtExpiration) {
+        byte[] bytes;
+        try {
+            bytes = io.jsonwebtoken.io.Decoders.BASE64.decode(secretKey);
+        } catch (RuntimeException e) {
+            throw new IllegalStateException(
+                    "JWT_SECRET não está em Base64. Gere com: openssl rand -base64 48", e);
+        }
+        if (bytes.length < 32) {
+            throw new IllegalStateException(
+                    "JWT_SECRET precisa ter pelo menos 32 bytes. Gere com: openssl rand -base64 48");
+        }
+        this.secretKey = secretKey;
+        this.jwtExpiration = jwtExpiration;
+    }
 
     // Novo método que recebe a Account e gera o Token com Claims extras
     public String generateToken(Account account) {

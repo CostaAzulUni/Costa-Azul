@@ -26,10 +26,6 @@ A solução busca centralizar informações, automatizar processos e facilitar a
 
 ## Tecnologias
 
-### Mobile
-- Flutter
-- Dart
-
 ### Desktop
 - React
 - TypeScript
@@ -73,16 +69,20 @@ Costa-Azul/
 │   └── scripts/
 ├── docs/
 │   └── imagens/
+├── .env.example
+├── docker-compose.yaml
 └── README.md
 ```
 
 - `backend/api`: API e regras de negócio.
 - `frontend/mobile`: aplicativo dos passageiros.
 - `frontend/desktop-operacional`: aplicação dos módulos de Tripulação e Companhia.
-- `database/scripts`: scripts SQL.
+- `database/scripts`: scripts SQL que criam as tabelas do banco.
 - `docs`: documentação e recursos do projeto.
+- `.env.example`: modelo das configurações locais (senhas e chaves). Veja a seção 3.
+- `docker-compose.yaml`: sobe o banco de dados.
 
-
+---
 
 # Como executar o projeto
 
@@ -99,34 +99,63 @@ O backend utiliza o Maven Wrapper, portanto não é necessário instalar o Maven
 ## 2. Clonar o projeto
 
 ```bash
-git clone <URL_DO_REPOSITORIO>
+git clone https://github.com/CostaAzulUni/Costa-Azul.git
 cd Costa-Azul
 ```
 
-## 3. Banco de dados
+## 3. Configuração local (`.env`)
 
-Caso o container já exista:
+As senhas e chaves do projeto **não ficam no código**. Cada integrante cria o próprio arquivo `.env`, na raiz do projeto, a partir do modelo `.env.example`.
+
+Git Bash, Linux ou macOS:
 
 ```bash
-docker start costaazul-postgres
+cp .env.example .env
 ```
 
-Caso ainda não exista, no Windows PowerShell:
+Windows PowerShell:
 
 ```powershell
-docker run --name costaazul-postgres `
-  -e POSTGRES_DB=costa_azul `
-  -e POSTGRES_USER=postgres `
-  -e POSTGRES_PASSWORD=postgres `
-  -p 5432:5432 `
-  -d postgres:17
+copy .env.example .env
 ```
 
-O PostgreSQL será executado na porta `5432`.
+Abra o `.env` e preencha os valores. Cada linha do arquivo explica o que colocar:
 
-Os scripts SQL serão adicionados posteriormente em `database/scripts`.
+| Variável | O que é |
+| --- | --- |
+| `DB_PASSWORD` | Senha do banco local. Invente uma; só vale na sua máquina |
+| `JWT_SECRET` | Chave que assina os logins. Gere no Git Bash com `openssl rand -base64 48` |
+| `ADMIN_SEED_ENABLED` | `true` para o backend criar o usuário administrador de desenvolvimento |
+| `ADMIN_EMAIL` | E-mail do administrador de desenvolvimento |
+| `ADMIN_PASSWORD` | Senha do administrador (mínimo 12 caracteres). É com ela que você entra no sistema |
 
-## 4. Backend
+> **Importante:** o `.env` nunca vai para o GitHub (ele está no `.gitignore`). Não compartilhe o seu `.env` nem coloque senhas no código ou neste README.
+
+## 4. Banco de dados
+
+Com o `.env` preenchido, suba o banco a partir da raiz do projeto:
+
+```bash
+docker compose up -d
+```
+
+- Na primeira vez, as tabelas são criadas automaticamente a partir dos scripts em `database/scripts`.
+- O banco só aceita conexões do próprio computador (`127.0.0.1:5432`).
+- Os dados ficam salvos no volume `costaazul-pgdata`, mesmo se o contêiner for recriado.
+
+Para conferir se o banco está ligado:
+
+```bash
+docker ps --filter name=costaazul-postgres
+```
+
+A coluna `STATUS` deve mostrar `Up`.
+
+> Se a porta `5432` já estiver ocupada por outro projeto, pare o outro contêiner com `docker stop <nome>` antes de subir este.
+
+> Os scripts só rodam quando o banco é criado pela primeira vez. Para recriar o banco do zero (**apaga os dados locais**): `docker compose down -v` e depois `docker compose up -d`.
+
+## 5. Backend
 
 ```bash
 cd backend/api
@@ -152,19 +181,19 @@ Swagger:
 
 `http://localhost:8080/swagger-ui/index.html`
 
-## 5. Usuário de desenvolvimento
+> Rode o backend de dentro da pasta `backend/api`, para ele encontrar o `.env` da raiz. Se faltar alguma variável no `.env`, o backend não liga e mostra qual está faltando.
 
-O backend cria automaticamente o usuário administrativo caso ele ainda não exista.
+## 6. Usuário de desenvolvimento
 
-```text
-E-mail: admin@costaazul.com
-Senha: CostaAzul@2026
-Perfil: SUPER_ADMIN
-```
+Com `ADMIN_SEED_ENABLED=true` no `.env`, o backend cria automaticamente um usuário administrador na primeira vez que liga, caso ele ainda não exista:
 
-Essa conta é destinada ao ambiente de desenvolvimento e testes.
+- **E-mail:** o valor de `ADMIN_EMAIL`
+- **Senha:** o valor de `ADMIN_PASSWORD`
+- **Perfil:** `SUPER_ADMIN`
 
-## 6. Desktop
+Cada integrante escolhe a sua própria senha. Essa conta é destinada apenas ao ambiente de desenvolvimento e testes.
+
+## 7. Desktop
 
 Em outro terminal:
 
@@ -178,19 +207,17 @@ Aplicação:
 
 `http://localhost:5173`
 
-
 ## 8. Ordem de execução
 
 ```text
-PostgreSQL
+PostgreSQL (docker compose up -d)
     ↓
 Backend — http://localhost:8080
     ↓
 Desktop — http://localhost:5173
-    ↓
+```
+
 ---
-
-
 
 ## Status
 
@@ -199,4 +226,3 @@ O **Costa Azul encontra-se em desenvolvimento**.
 O projeto já possui integração entre frontend, backend e banco de dados, autenticação JWT e funcionalidades relacionadas ao gerenciamento das operações da companhia.
 
 Novas funcionalidades e regras de negócio serão implementadas conforme a evolução do projeto.
-```

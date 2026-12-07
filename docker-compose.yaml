@@ -1,0 +1,19 @@
+services:
+  postgres:
+    image: postgres:17
+    container_name: costaazul-postgres
+    environment:
+      POSTGRES_DB: costa_azul
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Defina DB_PASSWORD no arquivo .env}
+    ports:
+      - "127.0.0.1:5432:5432"   # só este computador enxerga o banco
+    volumes:
+      - costaazul-pgdata:/var/lib/postgresql/data   # os dados ficam salvos aqui
+      - ./database/scripts:/docker-entrypoint-initdb.d:ro   # cria as tabelas na primeira vez
+
+    restart: unless-stopped
+
+volumes:
+  costaazul-pgdata:
+    name: costaazul-pgdata
