@@ -79,7 +79,7 @@ Costa-Azul/
 - `backend/api`: API e regras de negócio.
 - `frontend/mobile`: aplicativo dos passageiros.
 - `frontend/desktop-operacional`: aplicação dos módulos de Tripulação e Companhia.
-- `database/scripts`: scripts SQL.
+- `database/migrations`: scripts SQL.
 - `docs`: documentação e recursos do projeto.
 
 
@@ -124,7 +124,7 @@ docker run --name costaazul-postgres `
 
 O PostgreSQL será executado na porta `5432`.
 
-Os scripts SQL serão adicionados posteriormente em `database/scripts`.
+Os scripts SQL serão adicionados posteriormente em `database/migrations`.
 
 ## 4. Backend
 
