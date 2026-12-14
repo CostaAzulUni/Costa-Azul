@@ -3,7 +3,6 @@ name: Backend CI
 on:
   pull_request:
     branches: [ "main" ]
-    
 
 jobs:
   build-and-test:
@@ -11,6 +10,21 @@ jobs:
     defaults:
       run:
         working-directory: backend/api
+
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_DB: costa_azul
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: ci_test_password
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d costa_azul"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
 
     steps:
       - name: Baixar código do repositório
@@ -24,8 +38,30 @@ jobs:
           cache: "maven"
           cache-dependency-path: backend/api/pom.xml
 
+      - name: Aplicar scripts SQL no PostgreSQL de teste
+        working-directory: .
+        env:
+          PGPASSWORD: ci_test_password
+        run: |
+          for script in $(find database/scripts -maxdepth 1 -name 'V*.sql' | sort -V); do
+            echo "Executando $script..."
+            psql -h 127.0.0.1 -p 5432 -U postgres -d costa_azul -v ON_ERROR_STOP=1 -f "$script"
+          done
+
       - name: Dar permissão de execução ao Maven Wrapper
         run: chmod +x mvnw
 
       - name: Compilar e rodar testes (Maven)
-        run: ./mvnw clean compile -DskipTests
+        env:
+          SPRING_PROFILES_ACTIVE: test
+          # Compatível com a main atual (sobrescreve o application.properties)
+          SPRING_DATASOURCE_URL: jdbc:postgresql://127.0.0.1:5432/costa_azul
+          SPRING_DATASOURCE_USERNAME: postgres
+          SPRING_DATASOURCE_PASSWORD: ci_test_password
+          # Compatível com o PR futuro do .env
+          DB_PASSWORD: ci_test_password
+          JWT_SECRET: Y29zdGFhenVsY2l0ZXN0c2VjcmV0a2V5MTIzNDU2Nzg5MDEyMzQ1Njc4OTAxMjM0
+          ADMIN_SEED_ENABLED: "false"
+          ADMIN_EMAIL: ci-test@costaazul.local
+          ADMIN_PASSWORD: CiTestPassword123!
+        run: ./mvnw verify
