@@ -18,6 +18,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.jdbc.core.JdbcTemplate;
 
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
@@ -30,15 +31,18 @@ public class VesselService {
     private final VesselRepository vesselRepository;
     private final CompanyRepository companyRepository;
     private final VesselDocumentRepository documentRepository;
+    private final JdbcTemplate jdbcTemplate;
 
     public VesselService(
             VesselRepository vesselRepository,
             CompanyRepository companyRepository,
-            VesselDocumentRepository documentRepository
+            VesselDocumentRepository documentRepository,
+            JdbcTemplate jdbcTemplate
     ) {
         this.vesselRepository = vesselRepository;
         this.companyRepository = companyRepository;
         this.documentRepository = documentRepository;
+        this.jdbcTemplate = jdbcTemplate;
     }
 
     @Transactional
@@ -184,9 +188,8 @@ public class VesselService {
 
         return switch (rawFilter.trim().toUpperCase()) {
             case "EM_OPERACAO", "EM OPERAÇÃO", "EM OPERACAO", "ACTIVE" -> "ACTIVE";
-            case "EM_MANUTENCAO", "EM MANUTENÇÃO", "EM MANUTENCAO" -> "MAINTENANCE";
-            case "FORA_DE_SERVICO", "FORA DE SERVIÇO", "FORA DE SERVICO" -> "INACTIVE";
-            case "DOCA_SECA", "DRY_DOCK" -> "DRY_DOCK";
+            case "INDISPONIVEL", "INDISPONÍVEL", "UNAVAILABLE" -> "UNAVAILABLE";
+            case "INATIVO", "DESATIVADO", "FORA_DE_SERVICO", "FORA DE SERVIÇO", "FORA DE SERVICO", "INACTIVE" -> "INACTIVE";
             default -> rawFilter.trim().toUpperCase();
         };
     }
@@ -405,26 +408,45 @@ public class VesselService {
         return "Conformidade em dia";
     }
 
-    // REMOVER EMBARCAÇÃO COM VALIDAÇÃO
+    // DESATIVAR EMBARCAÇÃO (Preserva histórico de viagens)
+    @Transactional
+    public VesselResponseDTO deactivateVessel(UUID idVessel, String confirmacao) {
+        Vessel vessel = vesselRepository.findWithCompanyByIdVessel(idVessel)
+                .orElseThrow(() -> new ResourceNotFoundException("Embarcação não encontrada com o ID: " + idVessel));
+
+        validateConfirmation(vessel, confirmacao);
+
+        vessel.setOperationalStatus("INACTIVE");
+        vessel.setUnavailabilityReason(null);
+        vesselRepository.save(vessel);
+
+        return getVesselById(idVessel);
+    }
+
+    // EXCLUIR PERMANENTEMENTE (Permitido se o navio não possuir nenhuma viagem registrada)
     @Transactional
     public void deleteVessel(UUID idVessel, String confirmacao) {
         Vessel vessel = vesselRepository.findById(idVessel)
-                .orElseThrow(() -> new ResourceNotFoundException(
-                        "Embarcação não encontrada com o ID: " + idVessel
-                ));
+                .orElseThrow(() -> new ResourceNotFoundException("Embarcação não encontrada com o ID: " + idVessel));
 
+        if (hasRegisteredVoyages(idVessel)) {
+            throw new BusinessConflictException(
+                    "Não é possível excluir esta embarcação pois existem viagens registradas vinculadas a ela. Utilize a opção de desativação."
+            );
+        }
+
+        validateConfirmation(vessel, confirmacao);
+        vesselRepository.delete(vessel);
+    }
+
+    private void validateConfirmation(Vessel vessel, String confirmacao) {
         if (confirmacao != null && !confirmacao.isBlank()) {
             String input = confirmacao.trim();
-
             boolean matchesName = vessel.getVesselName() != null
                     && vessel.getVesselName().equalsIgnoreCase(input);
-
             boolean matchesImo = vessel.getImoNumber() != null
-                    && (
-                    vessel.getImoNumber().equalsIgnoreCase(input)
-                            || ("IMO " + vessel.getImoNumber()).equalsIgnoreCase(input)
-            );
-
+                    && (vessel.getImoNumber().equalsIgnoreCase(input)
+                    || ("IMO " + vessel.getImoNumber()).equalsIgnoreCase(input));
             boolean matchesReg = vessel.getNationalRegistrationNumber() != null
                     && vessel.getNationalRegistrationNumber().equalsIgnoreCase(input);
 
@@ -434,7 +456,41 @@ public class VesselService {
                 );
             }
         }
+    }
 
-        vesselRepository.delete(vessel);
+    private void applyOperationalStatusAndReason(Vessel vessel, String newStatus, String newReason) {
+        if (newStatus != null && !newStatus.isBlank()) {
+            vessel.setOperationalStatus(newStatus.trim().toUpperCase());
+        }
+
+        if (newReason != null) {
+            vessel.setUnavailabilityReason(newReason.trim());
+        }
+
+        if ("UNAVAILABLE".equals(vessel.getOperationalStatus())) {
+            if (vessel.getUnavailabilityReason() == null || vessel.getUnavailabilityReason().isBlank()) {
+                throw new IllegalArgumentException(
+                        "É obrigatório informar o motivo da indisponibilidade quando o status for UNAVAILABLE."
+                );
+            }
+        } else {
+            // Se voltou a operar (ACTIVE) ou foi desativado (INACTIVE), limpa o motivo antigo
+            vessel.setUnavailabilityReason(null);
+        }
+    }
+
+    private boolean hasRegisteredVoyages(UUID idVessel) {
+        String tableExists = jdbcTemplate.queryForObject(
+                "SELECT to_regclass('voyage.voyage')", String.class
+        );
+        if (tableExists == null) {
+            return false; // Tabela de viagens ainda não existe no banco
+        }
+        Boolean exists = jdbcTemplate.queryForObject(
+                "SELECT EXISTS(SELECT 1 FROM voyage.voyage WHERE id_vessel = ?)",
+                Boolean.class,
+                idVessel
+        );
+        return Boolean.TRUE.equals(exists);
     }
 }

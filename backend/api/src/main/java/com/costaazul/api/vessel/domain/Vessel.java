@@ -93,6 +93,11 @@ public class Vessel {
     @Column(name = "operational_status", nullable = false, length = 30)
     private String operationalStatus = "ACTIVE";
 
+    @Column(name = "unavailability_reason", length = 500)
+    private String unavailabilityReason;
+
+// + getter e setter
+
     //Seção 5: Base Operacional & Gestão
     @Column(name = "id_home_port")
     private UUID idHomePort;

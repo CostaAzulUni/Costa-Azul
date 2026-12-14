@@ -82,4 +82,7 @@ public interface VesselRepository extends JpaRepository<Vessel, UUID> {
 
     @Query(value = "SELECT EXISTS(SELECT 1 FROM users.employee WHERE id_employee = :idEmployee)", nativeQuery = true)
     boolean existsEmployeeById(@Param("idEmployee") UUID idEmployee);
+
+    @Query(value = "SELECT EXISTS(SELECT 1 FROM voyage.voyage WHERE id_vessel = :idVessel)", nativeQuery = true)
+    boolean hasRegisteredVoyages(@Param("idVessel") UUID idVessel);
 }

@@ -86,10 +86,13 @@ public record VesselRequestDTO(
 
         @NotBlank(message = "O status operacional é obrigatório.")
         @Pattern(
-                regexp = "^(ACTIVE|INACTIVE|MAINTENANCE|DRY_DOCK)$",
-                message = "O status operacional deve ser ACTIVE, INACTIVE, MAINTENANCE ou DRY_DOCK."
+                regexp = "^(ACTIVE|UNAVAILABLE|INACTIVE)$",
+                message = "O status operacional deve ser ACTIVE, UNAVAILABLE ou INACTIVE."
         )
         String operationalStatus,
+
+        @Size(max = 500, message = "O motivo da indisponibilidade deve ter no máximo 500 caracteres.")
+        String unavailabilityReason,
 
         // Seção 5 - Base Operacional & Gestão
         UUID idHomePort,

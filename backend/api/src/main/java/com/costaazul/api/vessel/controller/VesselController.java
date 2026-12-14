@@ -107,4 +107,17 @@ public class VesselController {
         vesselService.deleteVessel(id, confirmacao);
         return ResponseEntity.noContent().build(); // Retorna Status 204 (No Content)
     }
+
+    @PatchMapping("/{id}/deactivate")
+    @Operation(
+            summary = "Desativar embarcação",
+            description = "Altera o status da embarcação para INACTIVE preservando todo o histórico de viagens e registros."
+    )
+    public ResponseEntity<VesselResponseDTO> deactivateVessel(
+            @PathVariable("id") UUID id,
+            @Parameter(description = "Nome da embarcação ou código (IMO / Registro Nacional) para confirmar a desativação")
+            @RequestParam(name = "confirmacao", required = false) String confirmacao
+    ) {
+        return ResponseEntity.ok(vesselService.deactivateVessel(id, confirmacao));
+    }
 }
