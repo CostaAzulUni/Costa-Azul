@@ -28,7 +28,7 @@ public class JwtService {
                       @Value("${api.security.token.expiration:86400000}") long jwtExpiration) {
         byte[] bytes;
         try {
-            bytes = io.jsonwebtoken.io.Decoders.BASE64.decode(secretKey);
+            bytes = java.util.Base64.getDecoder().decode(secretKey);
         } catch (RuntimeException e) {
             throw new IllegalStateException(
                     "JWT_SECRET não está em Base64. Gere com: openssl rand -base64 48", e);
@@ -98,7 +98,7 @@ public class JwtService {
     }
 
     private javax.crypto.SecretKey getSignInKey() {
-        byte[] keyBytes = io.jsonwebtoken.io.Decoders.BASE64.decode(secretKey);
+        byte[] keyBytes = java.util.Base64.getDecoder().decode(secretKey);
         return io.jsonwebtoken.security.Keys.hmacShaKeyFor(keyBytes);
     }
 }

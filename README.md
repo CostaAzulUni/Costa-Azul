@@ -105,6 +105,7 @@ cd Costa-Azul
 
 ## 3. Configuração local (`.env`)
 
+
 As senhas e chaves do projeto **não ficam no código**. Cada integrante cria o próprio arquivo `.env`, na raiz do projeto, a partir do modelo `.env.example`.
 
 Git Bash, Linux ou macOS:
@@ -154,6 +155,16 @@ A coluna `STATUS` deve mostrar `Up`.
 > Se a porta `5432` já estiver ocupada por outro projeto, pare o outro contêiner com `docker stop <nome>` antes de subir este.
 
 > Os scripts só rodam quando o banco é criado pela primeira vez. Para recriar o banco do zero (**apaga os dados locais**): `docker compose down -v` e depois `docker compose up -d`.
+
+### Já tinha o banco de desenvolvimento antes desta mudança?
+
+A conta admin criada antes deste PR ainda usa a senha antiga, que estava
+publicada no repositório. O seed não altera contas que já existem.
+Antes de usar a API, faça UMA destas opções:
+
+- Recriar o banco local (apaga os dados de desenvolvimento):
+  `docker compose down -v` e depois `docker compose up -d`;
+- ou trocar a senha do admin pela tela/endpoint de troca de senha.
 
 ## 5. Backend
 
