@@ -4,6 +4,7 @@ import {
   type ChangeEvent,
   type SelectHTMLAttributes,
 } from "react";
+import { ChevronDown, CircleX } from "lucide-react";
 import "./Select.css";
 
 export type SelectSize = "sm" | "md" | "lg";
@@ -154,15 +155,15 @@ export function Select({
           ))}
         </select>
 
-        <i
-          className="ui-select__chevron pi pi-chevron-down"
+        <ChevronDown
+          className="ui-select__chevron"
           aria-hidden="true"
         />
       </div>
 
       {hasError ? (
         <p id={feedbackId} className="ui-select__error" role="alert">
-          <i className="pi pi-exclamation-circle" aria-hidden="true" />
+          <CircleX size={14} aria-hidden="true" />
           <span>{errorMessage}</span>
         </p>
       ) : (

@@ -177,16 +177,21 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1;
 }
 
+.ui-button__icon svg {
+  width: 1em;
+  height: 1em;
+}
+
 .ui-button--sm .ui-button__icon {
-  font-size: 12px;
+  font-size: 14px;
 }
 
 .ui-button--lg .ui-button__icon {
-  font-size: 16px;
+  font-size: 18px;
 }
 
 .ui-button__label {

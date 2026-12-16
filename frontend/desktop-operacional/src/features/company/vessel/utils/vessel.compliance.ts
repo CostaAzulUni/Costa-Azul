@@ -16,7 +16,7 @@ export function evaluateVesselCompliance(
       shortLabel: "Sem certificado registrado",
       cardLabel: "Validade não informada",
       cardTone: "neutral",
-      iconName: "pi-info-circle",
+      iconName: "info",
       badgeTone: "neutral",
       expiryFormatted: "—",
     };
@@ -30,7 +30,7 @@ export function evaluateVesselCompliance(
       shortLabel: "Data inválida",
       cardLabel: "Validade não identificada",
       cardTone: "neutral",
-      iconName: "pi-info-circle",
+      iconName: "info",
       badgeTone: "neutral",
       expiryFormatted: rawDate,
     };
@@ -58,7 +58,7 @@ export function evaluateVesselCompliance(
           : `Vencido há ${expiredDays} dias`,
       cardLabel: `Certificado ISM vencido (${expiryFormatted})`,
       cardTone: "error",
-      iconName: "pi-times-circle",
+      iconName: "circle-x",
       badgeTone: "error",
       expiryFormatted,
     };
@@ -79,7 +79,7 @@ export function evaluateVesselCompliance(
           ? "Certificado ISM vence hoje"
           : `Certificado ISM vence em ${diffDays}d`,
       cardTone: "warning",
-      iconName: "pi-exclamation-triangle",
+      iconName: "triangle-alert",
       badgeTone: "warning",
       expiryFormatted,
     };
@@ -91,7 +91,7 @@ export function evaluateVesselCompliance(
     shortLabel: "Conformidade em dia",
     cardLabel: "Conformidade em dia",
     cardTone: "ok",
-    iconName: "pi-check-circle",
+    iconName: "circle-check",
     badgeTone: "success",
     expiryFormatted,
   };

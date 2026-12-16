@@ -1,4 +1,5 @@
 import { useMemo } from "react";
+import { Pencil, ScrollText, ShieldCheck } from "lucide-react";
 import { Badge, Button, DataTable, EmptyState, FilterChip, Input, SectionCard, Select, type DataTableColumn } from "../../../../components";
 import type { VesselResponseDTO } from "../../../../services/vesselcreate";
 import { CLASSIFICATION_SOCIETY_OPTIONS, OPERATIONAL_STATUS_OPTIONS, type VesselFieldErrors, type VesselFieldKey, type VesselFormData } from "../form";
@@ -93,7 +94,7 @@ export function VesselCertificationsTab({
       <SectionCard
         title="Classificação e conformidade"
         subtitle="Dados de classe naval (IACS) e certificação internacional de gestão de segurança."
-        icon="pi-shield"
+        icon={<ShieldCheck />}
         className={isEditing ? "vessel-details-card--editing" : undefined}
         actions={
           !isEditing ? (
@@ -101,7 +102,7 @@ export function VesselCertificationsTab({
               type="button"
               variant="ghost"
               size="sm"
-              icon="pi-pencil"
+              icon={<Pencil />}
               onClick={() => onStartEdit("certificacoes")}
             >
               Editar
@@ -206,7 +207,7 @@ export function VesselCertificationsTab({
       <SectionCard
         title="Certificados estatutários"
         subtitle="Registro oficial de certificados retornado pela API para esta embarcação."
-        icon="pi-file"
+        icon={<ScrollText />}
         flush
         actions={
           <div className="vessel-details-chip-group">
@@ -243,7 +244,7 @@ export function VesselCertificationsTab({
         ) : (
           <EmptyState
             compact
-            icon="pi-shield"
+            icon={<ShieldCheck />}
             title="Nenhum certificado neste filtro"
             description="Não há certificados correspondentes ao filtro selecionado."
             secondaryActionLabel={

@@ -1,5 +1,13 @@
 import { useMemo } from "react";
 import {
+  ArrowRight,
+  CircleCheck,
+  CircleX,
+  Info,
+  Ship,
+  TriangleAlert,
+} from "lucide-react";
+import {
   Badge,
   DataTable,
   IconButton,
@@ -50,7 +58,7 @@ export function VesselFleetTable({
                 {safePhoto ? (
                   <img src={safePhoto} alt="" />
                 ) : (
-                  <i className="pi pi-compass" />
+                  <Ship size={18} />
                 )}
               </div>
               <div className="vessel-table-ship__info">
@@ -142,11 +150,21 @@ export function VesselFleetTable({
           const compliance = evaluateVesselCompliance(
             vessel.certificateExpiryDate
           );
+          const complianceIcon =
+            compliance.state === "valid" ? (
+              <CircleCheck size={15} aria-hidden="true" />
+            ) : compliance.state === "expiring_soon" ? (
+              <TriangleAlert size={15} aria-hidden="true" />
+            ) : compliance.state === "expired" ? (
+              <CircleX size={15} aria-hidden="true" />
+            ) : (
+              <Info size={15} aria-hidden="true" />
+            );
           return (
             <div
               className={`vessel-table-compliance vessel-table-compliance--${compliance.cardTone}`}
             >
-              <i className={`pi ${compliance.iconName}`} aria-hidden="true" />
+              {complianceIcon}
               <div className="vessel-table-compliance__texts">
                 <span className="vessel-table-compliance__label">
                   {compliance.shortLabel}
@@ -169,7 +187,7 @@ export function VesselFleetTable({
         render: (vessel) => (
           <div className="vessel-table-actions">
             <IconButton
-              icon="pi-arrow-right"
+              icon={<ArrowRight />}
               variant="ghost"
               size="sm"
               aria-label={`Abrir ficha de ${vessel.vesselName}`}

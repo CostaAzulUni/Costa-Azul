@@ -1,11 +1,10 @@
 import { useEffect, useState } from "react";
+import { House } from "lucide-react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { AUTH_PATHS, HOME_PATH } from "../../../routes/paths";
 import { hasErpAccess, isAuthenticated, logout } from "../../../services/auth";
 import { requestPasswordReset } from "../../../services/passwordRecovery";
 import accountDisabledImage from "../assets/account-disabled.png";
-import homeDarkIcon from "../assets/home-outline-dark.svg";
-import homeLightIcon from "../assets/home-outline-light.svg";
 import linkExpiredImage from "../assets/link-expired.svg";
 import successImage from "../assets/password-reset-success.svg";
 import prohibitionImage from "../assets/prohibition.png";
@@ -16,12 +15,6 @@ import { AuthStatus } from "../components/AuthStatus";
 import { AUTH_ERROR_MESSAGES, classifyAuthError } from "../utils/authUtils";
 import type { AuthLocationState } from "../utils/authState";
 import "./StatusPages.css";
-
-function HomeIcon({ tone }: { tone: "dark" | "light" }) {
-  return (
-    <img src={tone === "dark" ? homeDarkIcon : homeLightIcon} alt="" width={24} height={24} />
-  );
-}
 
 function useAuthState(): AuthLocationState | null {
   return (useLocation().state ?? null) as AuthLocationState | null;
@@ -55,7 +48,7 @@ export function AccountBlocked() {
           </AuthButton>
           <AuthButton
             tone="outline"
-            icon={<HomeIcon tone="dark" />}
+            icon={<House size={24} />}
             onClick={() => navigate(AUTH_PATHS.login)}
           >
             Voltar para o início
@@ -98,7 +91,7 @@ export function AccessDenied() {
           <AuthButton tone="outline" className="status-denied__switch" onClick={handleSwitchAccount}>
             Trocar de conta
           </AuthButton>
-          <AuthButton icon={<HomeIcon tone="light" />} onClick={handleGoHome}>
+          <AuthButton icon={<House size={24} />} onClick={handleGoHome}>
             Voltar para o início
           </AuthButton>
         </>
@@ -120,7 +113,7 @@ export function AccountDisabled() {
       description="Seu acesso ao ERP Costa Azul foi desativado pela organização."
       message="Entre em contato com o administrador da sua empresa para solicitar a reativação."
       actions={
-        <AuthButton icon={<HomeIcon tone="light" />} onClick={() => navigate(AUTH_PATHS.login)}>
+        <AuthButton icon={<House size={24} />} onClick={() => navigate(AUTH_PATHS.login)}>
           Voltar para o início
         </AuthButton>
       }
@@ -211,7 +204,7 @@ export function LinkExpired() {
           </AuthButton>
           <AuthButton
             tone="outline"
-            icon={<HomeIcon tone="dark" />}
+            icon={<House size={24} />}
             onClick={() => navigate(AUTH_PATHS.login)}
           >
             Voltar para o início

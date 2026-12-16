@@ -1,3 +1,4 @@
+import { Check } from "lucide-react";
 import { cx } from "../../../components/ui/utils/cx";
 import { PASSWORD_RULES } from "../utils/passwordRules";
 import "../../../components/ui/utils/a11y.css";
@@ -24,7 +25,7 @@ export function PasswordRequirements({ password, id, className }: PasswordRequir
             className={cx("auth-requirements__item", met && "auth-requirements__item--met")}
           >
             <span className="auth-requirements__icon" aria-hidden="true">
-              <i className="pi pi-check" />
+              <Check size={11} strokeWidth={2.5} />
             </span>
             <span>{rule.label}</span>
             <span className="ui-visually-hidden">{met ? "(atendido)" : "(pendente)"}</span>

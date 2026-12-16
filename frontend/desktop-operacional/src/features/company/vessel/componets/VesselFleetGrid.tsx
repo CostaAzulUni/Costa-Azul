@@ -1,3 +1,4 @@
+import { Anchor } from "lucide-react";
 import { Pagination, VesselCard } from "../../../../components";
 import type { VesselSummaryDTO } from "../../../../services/vesselcreate";
 import { formatMetric } from "../form";
@@ -68,7 +69,7 @@ export function VesselFleetGrid({
                 },
               ]}
               idleInfo={{
-                icon: "pi-anchor",
+                icon: <Anchor size={16} />,
                 text:
                   basePort !== "—"
                     ? `Sem viagem ativa · Base: ${basePort}`

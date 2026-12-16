@@ -1,3 +1,4 @@
+import { ArrowRight, MapPin, Navigation, Ship } from "lucide-react";
 import { Badge } from "../../../ui/Badge/Badge";
 import { Button } from "../../../ui/Button/Button";
 import { Icon, type IconSource } from "../../../ui/Icon/Icon";
@@ -62,7 +63,7 @@ export function VesselCard({
           <img src={photoUrl} alt="" className="vessel-card__image" />
         ) : (
           <div className="vessel-card__placeholder" aria-hidden="true">
-            <i className="pi pi-image" />
+            <Ship size={32} />
           </div>
         )}
         <Badge tone={status.tone} className="vessel-card__status">
@@ -97,7 +98,7 @@ export function VesselCard({
           <div className="vessel-card__trip">
             <div className="vessel-card__trip-header">
               <span className="vessel-card__trip-route">
-                <i className="pi pi-directions" aria-hidden="true" />
+                <Navigation size={14} aria-hidden="true" />
                 {trip.route}
               </span>
               <span className="vessel-card__trip-progress">{progress}%</span>
@@ -118,7 +119,7 @@ export function VesselCard({
         ) : (
           idleInfo && (
             <div className="vessel-card__idle">
-              <Icon icon={idleInfo.icon ?? "pi-map-marker"} className="vessel-card__idle-icon" />
+              <Icon icon={idleInfo.icon ?? <MapPin size={16} />} className="vessel-card__idle-icon" />
               <span>{idleInfo.text}</span>
             </div>
           )
@@ -136,7 +137,7 @@ export function VesselCard({
             <Button
               variant="ghost"
               size="sm"
-              icon="pi-arrow-right"
+              icon={<ArrowRight />}
               iconPosition="right"
               onClick={onOpen}
               aria-label={`${openLabel} de ${name}`}

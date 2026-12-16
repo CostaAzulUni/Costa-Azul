@@ -1,4 +1,5 @@
 import { useRef, type ChangeEvent } from "react";
+import { CloudUpload, Image, Ship } from "lucide-react";
 import { Button, Input, SectionCard, Select } from "../../../../components";
 import { VESSEL_FLAG_OPTIONS, type VesselFieldErrors, type VesselFieldKey, type VesselFormData } from "../form";
 
@@ -59,7 +60,7 @@ export function VesselBasicInfo({
       <SectionCard
         title="Informações básicas"
         subtitle="Identificação legal e de registro da embarcação"
-        icon="pi-compass"
+        icon={<Ship />}
       >
         <div className="vessel-form-grid">
           <Input
@@ -146,7 +147,7 @@ export function VesselBasicInfo({
       <SectionCard
         title="Foto da embarcação"
         subtitle="Opcional · 2560 × 1440 px recomendado (JPG ou PNG)"
-        icon="pi-image"
+        icon={<Image />}
       >
         <input
           type="file"
@@ -170,8 +171,9 @@ export function VesselBasicInfo({
                 className="vessel-photo-thumb__img"
               />
             ) : (
-              <i
-                className="pi pi-compass vessel-photo-thumb__icon"
+              <Ship
+                size={32}
+                className="vessel-photo-thumb__icon"
                 aria-hidden="true"
               />
             )}
@@ -186,7 +188,7 @@ export function VesselBasicInfo({
                 type="button"
                 variant="secondary"
                 size="sm"
-                icon="pi-upload"
+                icon={<CloudUpload />}
                 onClick={() => fileInputRef.current?.click()}
               >
                 {photoPreview ? "Substituir imagem" : "Selecionar imagem"}

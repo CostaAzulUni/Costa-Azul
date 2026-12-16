@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type MouseEvent, type ReactNode } from "react";
+import { ChevronRight, LayoutGrid, LogOut, Menu, X } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Avatar } from "../../ui/Avatar/Avatar";
 import { Icon, type IconSource } from "../../ui/Icon/Icon";
@@ -116,26 +117,6 @@ function DefaultCollapsedMonogram() {
         strokeLinecap="round"
         strokeLinejoin="round"
       />
-    </svg>
-  );
-}
-
-/** Ícone de menu com quatro quadrados (grid 2x2) para o botão de recolher/expandir. */
-function FourSquaresMenuIcon() {
-  return (
-    <svg
-      width="18"
-      height="18"
-      viewBox="0 0 18 18"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      className="ui-sidebar__collapse-icon"
-      aria-hidden="true"
-    >
-      <rect x="2" y="2" width="5.5" height="5.5" rx="1.5" stroke="currentColor" strokeWidth="1.6" />
-      <rect x="10.5" y="2" width="5.5" height="5.5" rx="1.5" stroke="currentColor" strokeWidth="1.6" />
-      <rect x="2" y="10.5" width="5.5" height="5.5" rx="1.5" stroke="currentColor" strokeWidth="1.6" />
-      <rect x="10.5" y="10.5" width="5.5" height="5.5" rx="1.5" stroke="currentColor" strokeWidth="1.6" />
     </svg>
   );
 }
@@ -480,9 +461,10 @@ export function Sidebar({
           <Icon icon={item.icon} className="ui-sidebar__icon" />
           <span className="ui-sidebar__label">{item.label}</span>
           {renderBadge(item.badge, isCollapsedView)}
-          <i
+          <ChevronRight
+            size={16}
             className={cx(
-              "ui-sidebar__chevron pi pi-chevron-right",
+              "ui-sidebar__chevron",
               isOpen && "ui-sidebar__chevron--open"
             )}
             aria-hidden="true"
@@ -535,7 +517,7 @@ export function Sidebar({
         aria-label="Abrir menu de navegação"
         aria-expanded={isMobileOpen}
       >
-        <i className="pi pi-bars" aria-hidden="true" />
+        <Menu size={20} aria-hidden="true" />
       </button>
 
       {/* Scrim do modo overlay (< 1200px) */}
@@ -567,7 +549,7 @@ export function Sidebar({
             aria-label="Fechar menu (Esc)"
             title="Fechar (Esc)"
           >
-            <i className="pi pi-times" aria-hidden="true" />
+            <X size={18} aria-hidden="true" />
           </button>
         )}
 
@@ -590,7 +572,7 @@ export function Sidebar({
               title={isCollapsedView ? "Expandir sidebar (])" : "Recolher sidebar ([)"}
               aria-expanded={!isCollapsedView}
             >
-              <FourSquaresMenuIcon />
+              <LayoutGrid size={18} className="ui-sidebar__collapse-icon" aria-hidden="true" />
             </button>
           )}
         </div>
@@ -693,7 +675,7 @@ export function Sidebar({
                 aria-label={isCollapsedView ? "Sair" : undefined}
                 title={isCollapsedView ? "Sair" : undefined}
               >
-                <i className="pi pi-sign-out" aria-hidden="true" />
+                <LogOut size={16} aria-hidden="true" />
                 {!isCollapsedView && <span>Sair</span>}
               </button>
             )}

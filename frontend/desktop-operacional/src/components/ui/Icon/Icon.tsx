@@ -1,11 +1,9 @@
 import type { ReactNode } from "react";
-import { cx } from "../utils/cx";
 
 /**
- * Um ícone pode ser o nome de um PrimeIcon ("pi-ship" ou "pi pi-ship")
- * ou qualquer elemento React (ex.: um SVG customizado).
+ * Representa um elemento de ícone React (ex.: componente do `lucide-react`).
  */
-export type IconSource = string | ReactNode;
+export type IconSource = ReactNode;
 
 export interface IconProps {
   icon: IconSource;
@@ -20,11 +18,6 @@ export interface IconProps {
 export function Icon({ icon, className }: IconProps) {
   if (icon === null || icon === undefined || icon === false || icon === "") {
     return null;
-  }
-
-  if (typeof icon === "string") {
-    const iconClass = icon.startsWith("pi ") ? icon : `pi ${icon}`;
-    return <i className={cx(className, iconClass)} aria-hidden="true" />;
   }
 
   return (

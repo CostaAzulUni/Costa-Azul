@@ -15,6 +15,7 @@
   height: 24px;
 }
 
+.ui-button.auth-button .ui-button__icon svg,
 .ui-button.auth-button .ui-button__icon img {
   width: 24px;
   height: 24px;

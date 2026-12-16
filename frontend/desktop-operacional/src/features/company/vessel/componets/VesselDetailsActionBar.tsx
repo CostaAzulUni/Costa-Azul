@@ -1,3 +1,4 @@
+import { Check, CircleX, Download, Trash2 } from "lucide-react";
 import { Button } from "../../../../components";
 import type { VesselFieldErrors } from "../form";
 
@@ -28,8 +29,9 @@ export function VesselDetailsActionBar({
         <div className="vessel-details-edit-bar__status">
           {errorCount > 0 ? (
             <>
-              <i
-                className="pi pi-times-circle vessel-details-edit-bar__icon--error"
+              <CircleX
+                size={16}
+                className="vessel-details-edit-bar__icon--error"
                 aria-hidden="true"
               />
               <span className="vessel-details-edit-bar__text--error">
@@ -62,7 +64,7 @@ export function VesselDetailsActionBar({
             type="button"
             variant="primary"
             size="md"
-            icon="pi-check"
+            icon={<Check />}
             disabled={isSaving}
             onClick={onSaveEdit}
           >
@@ -79,7 +81,7 @@ export function VesselDetailsActionBar({
         type="button"
         variant="secondary"
         size="md"
-        icon="pi-download"
+        icon={<Download />}
         onClick={onExportSheet}
       >
         Exportar ficha
@@ -88,7 +90,7 @@ export function VesselDetailsActionBar({
         type="button"
         variant="danger"
         size="md"
-        icon="pi-trash"
+        icon={<Trash2 />}
         onClick={onOpenDeleteModal}
       >
         Remover embarcação

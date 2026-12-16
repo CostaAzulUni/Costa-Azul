@@ -1,3 +1,4 @@
+import { Info, Ship } from "lucide-react";
 import { getCompletedVesselStepsCount, getOptionLabel, VESSEL_FLAG_OPTIONS, type VesselFormData } from "../form";
 
 
@@ -33,8 +34,9 @@ export function VesselSummarySidebar({
               className="vessel-summary-card__banner-img"
             />
           ) : (
-            <i
-              className="pi pi-compass vessel-summary-card__banner-icon"
+            <Ship
+              size={36}
+              className="vessel-summary-card__banner-icon"
               aria-hidden="true"
             />
           )}
@@ -78,7 +80,7 @@ export function VesselSummarySidebar({
       {/* Card · Calculados */}
       <div className="vessel-calculated-card">
         <div className="vessel-calculated-card__header">
-          <i className="pi pi-info-circle" aria-hidden="true" />
+          <Info size={16} aria-hidden="true" />
           <h3 className="vessel-calculated-card__title">
             Preenchidos pelo sistema
           </h3>

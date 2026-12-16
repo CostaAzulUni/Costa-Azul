@@ -54,6 +54,11 @@
   font-size: 28px;
 }
 
+.area-card__placeholder svg {
+  width: 28px;
+  height: 28px;
+}
+
 .area-card__status {
   position: absolute;
   top: var(--space-3);
@@ -92,7 +97,15 @@
 }
 
 .area-card__category-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   font-size: 13px;
+}
+
+.area-card__category-icon svg {
+  width: 1em;
+  height: 1em;
 }
 
 .area-card__name {
@@ -123,9 +136,9 @@
   gap: var(--space-2);
 }
 
-.area-card__meta i {
+.area-card__meta svg {
   width: 14px;
-  text-align: center;
-  font-size: 13px;
+  height: 14px;
+  flex-shrink: 0;
   color: var(--color-gray-400);
 }

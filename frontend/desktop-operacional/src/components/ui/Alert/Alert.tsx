@@ -1,4 +1,5 @@
 import type { HTMLAttributes, ReactNode } from "react";
+import { CircleCheck, CircleX, Info, TriangleAlert } from "lucide-react";
 import { Button } from "../Button/Button";
 import "./Alert.css";
 
@@ -9,23 +10,23 @@ import "./Alert.css";
 export type AlertVariant = "warning" | "success" | "info" | "error";
 
 /**
- * Record<AlertVariant, string> garante que caso uma nova variante seja adicionada a AlertVariant
+ * Record<AlertVariant, ReactNode> garante que caso uma nova variante seja adicionada a AlertVariant
  * no futuro, o TypeScript exigirá que um ícone padrão seja mapeado para ela aqui.
  */
-const DEFAULT_ALERT_ICONS: Record<AlertVariant, string> = {
-  warning: "pi-exclamation-triangle",
-  success: "pi-check-circle",
-  info: "pi-info-circle",
-  error: "pi-times-circle",
+const DEFAULT_ALERT_ICONS: Record<AlertVariant, ReactNode> = {
+  warning: <TriangleAlert />,
+  success: <CircleCheck />,
+  info: <Info />,
+  error: <CircleX />,
 };
 
 export interface AlertProps extends Omit<HTMLAttributes<HTMLDivElement>, "title"> {
   variant?: AlertVariant;
   title: string;
   description?: ReactNode;
-  icon?: string | ReactNode;
+  icon?: ReactNode;
   actionLabel?: string;
-  actionIcon?: string | ReactNode;
+  actionIcon?: ReactNode;
   onAction?: () => void;
 }
 
@@ -46,21 +47,6 @@ export function Alert({
     .filter(Boolean)
     .join(" ");
 
-  const renderIcon = () => {
-    if (typeof resolvedIcon === "string") {
-      const iconClass = resolvedIcon.startsWith("pi ")
-        ? resolvedIcon
-        : `pi ${resolvedIcon}`;
-      return <i className={`ui-alert__icon ${iconClass}`} aria-hidden="true" />;
-    }
-
-    return (
-      <span className="ui-alert__icon" aria-hidden="true">
-        {resolvedIcon}
-      </span>
-    );
-  };
-
   return (
     <div
       role={variant === "error" || variant === "warning" ? "alert" : "status"}
@@ -68,7 +54,9 @@ export function Alert({
       {...rest}
     >
       <div className="ui-alert__main">
-        {renderIcon()}
+        <span className="ui-alert__icon" aria-hidden="true">
+          {resolvedIcon}
+        </span>
 
         <div className="ui-alert__content">
           <p className="ui-alert__title">{title}</p>

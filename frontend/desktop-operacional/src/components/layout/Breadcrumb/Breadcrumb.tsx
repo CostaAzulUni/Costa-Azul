@@ -1,4 +1,5 @@
 import type { HTMLAttributes } from "react";
+import { ChevronRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { cx } from "../../ui/utils/cx";
 import "./Breadcrumb.css";
@@ -54,7 +55,7 @@ export function Breadcrumb({ items, className, ...rest }: BreadcrumbProps) {
             <li key={`${index}-${item.label}`} className="ui-breadcrumb__item">
               {content}
               {!isLast && (
-                <i className="ui-breadcrumb__separator pi pi-chevron-right" aria-hidden="true" />
+                <ChevronRight className="ui-breadcrumb__separator" size={14} aria-hidden="true" />
               )}
             </li>
           );

@@ -14,7 +14,7 @@ export type KPIHighlightTone =
 export interface KPIProps extends HTMLAttributes<HTMLElement> {
   label: string;
   value: string | number;
-  icon?: string | ReactNode;
+  icon?: ReactNode;
   highlightText?: string;
   highlightTone?: KPIHighlightTone;
   detailText?: string;
@@ -46,11 +46,6 @@ export function KPI({
 
   const renderIcon = () => {
     if (!icon) return null;
-
-    if (typeof icon === "string") {
-      const iconClass = icon.startsWith("pi ") ? icon : `pi ${icon}`;
-      return <i className={`ui-kpi__icon ${iconClass}`} aria-hidden="true" />;
-    }
 
     return (
       <span className="ui-kpi__icon" aria-hidden="true">

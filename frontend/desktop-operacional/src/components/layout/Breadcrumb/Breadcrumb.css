@@ -54,6 +54,6 @@
 }
 
 .ui-breadcrumb__separator {
-  font-size: 11px;
+  flex-shrink: 0;
   color: var(--color-gray-400);
 }

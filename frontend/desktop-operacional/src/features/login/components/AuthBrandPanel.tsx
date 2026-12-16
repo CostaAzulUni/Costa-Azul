@@ -1,6 +1,6 @@
+import { ShieldCheck } from "lucide-react";
 import cruisePortImage from "../assets/cruise-port.png";
 import logoMark from "../assets/logo-mark.svg";
-import shieldCheckIcon from "../assets/shield-check.svg";
 import "./AuthBrandPanel.css";
 
 /** Logotipo "CostAzul" (Figma #3724:9686): palavra + marca vetorial na posição do "A". */
@@ -57,7 +57,7 @@ export function AuthBrandPanel() {
         <div className="auth-brand__divider" aria-hidden="true" />
 
         <div className="auth-brand__corporate">
-          <img src={shieldCheckIcon} alt="" width={20} height={20} />
+          <ShieldCheck size={20} strokeWidth={1.75} aria-hidden="true" />
           <span>Portal corporativo • Uso interno</span>
         </div>
       </div>

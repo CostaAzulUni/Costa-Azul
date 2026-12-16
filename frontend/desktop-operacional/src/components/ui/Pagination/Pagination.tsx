@@ -1,4 +1,5 @@
 import type { HTMLAttributes } from "react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { cx } from "../utils/cx";
 import "./Pagination.css";
 
@@ -100,7 +101,7 @@ export function Pagination({
           onClick={() => onPageChange(safePage - 1)}
           aria-label="Página anterior"
         >
-          <i className="pi pi-chevron-left" aria-hidden="true" />
+          <ChevronLeft size={16} aria-hidden="true" />
         </button>
 
         {pages.map((item, index) =>
@@ -137,7 +138,7 @@ export function Pagination({
           onClick={() => onPageChange(safePage + 1)}
           aria-label="Próxima página"
         >
-          <i className="pi pi-chevron-right" aria-hidden="true" />
+          <ChevronRight size={16} aria-hidden="true" />
         </button>
       </div>
     </nav>

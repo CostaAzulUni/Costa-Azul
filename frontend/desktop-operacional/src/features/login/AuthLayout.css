@@ -57,9 +57,10 @@
   white-space: nowrap;
 }
 
-.auth-layout__language img {
+.auth-layout__language svg {
   width: 14px;
   height: 14px;
+  flex-shrink: 0;
 }
 
 /* Telas baixas (notebooks 1366 × 768 / 1280 × 720): reduz respiros verticais para evitar rolagem */

@@ -1,15 +1,16 @@
 import { useEffect, type HTMLAttributes, type ReactNode } from "react";
+import { CircleCheck, CircleX, Info, TriangleAlert, X } from "lucide-react";
 import { Icon, type IconSource } from "../Icon/Icon";
 import { cx } from "../utils/cx";
 import "./Toast.css";
 
 export type ToastVariant = "success" | "warning" | "error" | "info";
 
-const DEFAULT_TOAST_ICONS: Record<ToastVariant, string> = {
-  success: "pi-check-circle",
-  warning: "pi-exclamation-triangle",
-  error: "pi-times-circle",
-  info: "pi-info-circle",
+const DEFAULT_TOAST_ICONS: Record<ToastVariant, ReactNode> = {
+  success: <CircleCheck />,
+  warning: <TriangleAlert />,
+  error: <CircleX />,
+  info: <Info />,
 };
 
 export interface ToastProps extends HTMLAttributes<HTMLDivElement> {
@@ -84,7 +85,7 @@ export function Toast({
           onClick={onClose}
           aria-label="Fechar notificação"
         >
-          <i className="pi pi-times" aria-hidden="true" />
+          <X size={14} aria-hidden="true" />
         </button>
       )}
     </div>

@@ -70,9 +70,8 @@
   font-variant-numeric: tabular-nums;
 }
 
-.ui-wizard__indicator i {
-  font-size: 12px;
-  font-weight: 700;
+.ui-wizard__indicator svg {
+  flex-shrink: 0;
 }
 
 .ui-wizard__text {

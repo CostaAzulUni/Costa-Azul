@@ -1,3 +1,4 @@
+import { Ship, Trash2, TriangleAlert } from "lucide-react";
 import { Badge, Button, Input, Modal } from "../../../../components";
 import type { VesselResponseDTO } from "../../../../services/vesselcreate";
 import { formatMetric } from "../form";
@@ -47,7 +48,7 @@ export function VesselDeleteModal({
             type="button"
             variant="danger"
             size="md"
-            icon="pi-trash"
+            icon={<Trash2 />}
             disabled={
               isDeleting ||
               deleteConfirmation.trim() !== vessel.vesselName.trim()
@@ -83,7 +84,7 @@ export function VesselDeleteModal({
                   className="vessel-details-delete-modal__photo-placeholder"
                   aria-hidden="true"
                 >
-                  <i className="pi pi-compass" />
+                  <Ship size={22} />
                   <span>Substitua pela foto</span>
                 </div>
               )}
@@ -140,7 +141,7 @@ export function VesselDeleteModal({
         </div>
 
         <div className="vessel-details-delete-modal__warning">
-          <i className="pi pi-exclamation-triangle" aria-hidden="true" />
+          <TriangleAlert size={16} aria-hidden="true" />
           <span>
             Confira a embarcação selecionada antes de confirmar a remoção.
           </span>

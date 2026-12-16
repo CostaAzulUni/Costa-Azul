@@ -1,3 +1,4 @@
+import { ArrowRight, Gauge, Layers, Maximize2, Pencil, Wrench } from "lucide-react";
 import { Badge, Button, Input, SectionCard, Select } from "../../../../components";
 import type { VesselResponseDTO } from "../../../../services/vesselcreate";
 import { formatMetric, parseNullableNumber, PROPULSION_TYPE_OPTIONS, type VesselFieldErrors, type VesselFieldKey, type VesselFormData } from "../form";
@@ -34,7 +35,7 @@ export function VesselSpecificationsTab({
       <div className="vessel-details-main-col">
         <SectionCard
           title="Dimensões e tonelagem"
-          icon="pi-arrows-h"
+          icon={<Maximize2 />}
           subtitle="Medidas estruturais do casco e arqueação oficial."
           className={isEditing ? "vessel-details-card--editing" : undefined}
           actions={
@@ -43,7 +44,7 @@ export function VesselSpecificationsTab({
                 type="button"
                 variant="ghost"
                 size="sm"
-                icon="pi-pencil"
+                icon={<Pencil />}
                 onClick={() => onStartEdit("especificacoes")}
               >
                 Editar
@@ -171,7 +172,7 @@ export function VesselSpecificationsTab({
 
         <SectionCard
           title="Construção e propulsão"
-          icon="pi-wrench"
+          icon={<Wrench />}
           subtitle="Dados do estaleiro construtor e sistema propulsor principal."
           className={isEditing ? "vessel-details-card--editing" : undefined}
           actions={
@@ -180,7 +181,7 @@ export function VesselSpecificationsTab({
                 type="button"
                 variant="ghost"
                 size="sm"
-                icon="pi-pencil"
+                icon={<Pencil />}
                 onClick={() => onStartEdit("especificacoes")}
               >
                 Editar
@@ -272,7 +273,7 @@ export function VesselSpecificationsTab({
       </div>
 
       <aside className="vessel-details-side-col">
-        <SectionCard title="Calculado pelo sistema" icon="pi-sitemap">
+        <SectionCard title="Calculado pelo sistema" icon={<Layers />}>
           <div className="vessel-details-kv-list">
             <div className="vessel-details-kv-row">
               <span className="vessel-details-kv-row__with-badge">
@@ -306,7 +307,7 @@ export function VesselSpecificationsTab({
               type="button"
               variant="ghost"
               size="sm"
-              icon="pi-arrow-right"
+              icon={<ArrowRight />}
               iconPosition="right"
               onClick={() => onNavigateTab("conveses-areas")}
             >
@@ -315,7 +316,7 @@ export function VesselSpecificationsTab({
           </div>
         </SectionCard>
 
-        <SectionCard title="Relações de projeto" icon="pi-gauge">
+        <SectionCard title="Relações de projeto" icon={<Gauge />}>
           <div className="vessel-details-kv-list">
             <div className="vessel-details-kv-row">
               <span>LOA / boca</span>

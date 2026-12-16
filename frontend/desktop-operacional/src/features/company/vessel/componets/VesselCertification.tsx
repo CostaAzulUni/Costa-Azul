@@ -1,3 +1,4 @@
+import { ShieldCheck, Wrench } from "lucide-react";
 import { Alert, Input, SectionCard, Select } from "../../../../components";
 import { CLASSIFICATION_SOCIETY_OPTIONS, OPERATIONAL_STATUS_OPTIONS, type VesselFieldErrors, type VesselFieldKey, type VesselFormData } from "../form";
 import { evaluateVesselCompliance } from "../utils";
@@ -27,7 +28,7 @@ export function VesselCertification({
       <SectionCard
         title="Classificação e certificações"
         subtitle="Classificadora e Código ISM"
-        icon="pi-shield"
+        icon={<ShieldCheck />}
       >
         <div className="vessel-form-grid vessel-form-grid--3cols">
           <Select
@@ -75,7 +76,7 @@ export function VesselCertification({
       <SectionCard
         title="Status operacional inicial"
         subtitle="Obrigatório · pode ser alterado depois na ficha da embarcação"
-        icon="pi-wrench"
+        icon={<Wrench />}
       >
         <div
           className="vessel-status-grid"

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { ArrowLeft, CircleCheck } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { Alert, Badge, Breadcrumb, Button, Toast, WizardStepper, type ToastVariant, type WizardStep } from "../../../../components";
 import "./VesselCreate.css";
@@ -222,13 +223,13 @@ export function VesselCreate() {
           </div>
 
           <div className="vessel-header__draft-status">
-            <i className="pi pi-info-circle" aria-hidden="true" />
+            <CircleCheck size={15} aria-hidden="true" />
             <span>Ainda não salvo</span>
             <Button
               type="button"
               variant="ghost"
               size="md"
-              icon="pi-arrow-left"
+              icon={<ArrowLeft />}
               onClick={handleBackToList}
               disabled={isSubmitting}
             >

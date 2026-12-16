@@ -1,4 +1,5 @@
 import type { HTMLAttributes } from "react";
+import { Check, CircleX } from "lucide-react";
 import { cx } from "../../ui/utils/cx";
 import "../../ui/utils/a11y.css";
 import "./WizardStepper.css";
@@ -67,9 +68,9 @@ export function WizardStepper({
 
           const indicator =
             state === "completed" ? (
-              <i className="pi pi-check" aria-hidden="true" />
+              <Check size={14} strokeWidth={2.5} aria-hidden="true" />
             ) : state === "error" ? (
-              <i className="pi pi-exclamation-circle" aria-hidden="true" />
+              <CircleX size={16} aria-hidden="true" />
             ) : (
               <span aria-hidden="true">{index + 1}</span>
             );

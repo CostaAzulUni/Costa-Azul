@@ -1,5 +1,5 @@
+import { Globe } from "lucide-react";
 import { Outlet } from "react-router-dom";
-import globeIcon from "./assets/globe.svg";
 import { AuthBrandPanel } from "./components/AuthBrandPanel";
 import "./AuthLayout.css";
 
@@ -23,7 +23,7 @@ export function AuthLayout() {
         <footer className="auth-layout__footer">
           <p>© {CURRENT_YEAR} CostAzul. Todos os direitos reservados.</p>
           <span className="auth-layout__language">
-            <img src={globeIcon} alt="" width={14} height={14} />
+            <Globe size={14} strokeWidth={1.75} aria-hidden="true" />
             Português (BR)
           </span>
         </footer>

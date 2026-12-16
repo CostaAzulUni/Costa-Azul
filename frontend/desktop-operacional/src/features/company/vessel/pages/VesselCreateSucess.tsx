@@ -1,3 +1,4 @@
+import { ArrowRight, BedDouble, Calendar, CircleCheck, Layers } from "lucide-react";
 import { Badge, Button } from "../../../../components";
 import type { VesselResponseDTO } from "../../../../services/vesselcreate";
 import { getOptionLabel, OPERATIONAL_STATUS_OPTIONS, VESSEL_FLAG_OPTIONS } from "../form";
@@ -45,7 +46,7 @@ export function VesselCreateSuccess({
                 aria-labelledby="vessel-completion-title"
               >
                 <div className="vessel-completion-card__icon" aria-hidden="true">
-                  <i className="pi pi-check-circle" />
+                  <CircleCheck size={34} />
                 </div>
     
                 <h1
@@ -85,7 +86,7 @@ export function VesselCreateSuccess({
                         className="vessel-completion-step__icon"
                         aria-hidden="true"
                       >
-                        <i className="pi pi-clone" />
+                        <Layers size={16} />
                       </div>
                       <h3 className="vessel-completion-step__title">
                         Cadastrar conveses
@@ -99,7 +100,7 @@ export function VesselCreateSuccess({
                         onClick={onStartDecks}
                       >
                         <span>Começar</span>
-                        <i className="pi pi-arrow-right" aria-hidden="true" />
+                        <ArrowRight size={14} aria-hidden="true" />
                       </button>
                     </article>
     
@@ -108,7 +109,7 @@ export function VesselCreateSuccess({
                         className="vessel-completion-step__icon"
                         aria-hidden="true"
                       >
-                        <i className="pi pi-th-large" />
+                        <BedDouble size={16} />
                       </div>
                       <h3 className="vessel-completion-step__title">
                         Cadastrar cabines
@@ -122,7 +123,7 @@ export function VesselCreateSuccess({
                         onClick={onStartCabins}
                       >
                         <span>Começar</span>
-                        <i className="pi pi-arrow-right" aria-hidden="true" />
+                        <ArrowRight size={14} aria-hidden="true" />
                       </button>
                     </article>
     
@@ -131,7 +132,7 @@ export function VesselCreateSuccess({
                         className="vessel-completion-step__icon"
                         aria-hidden="true"
                       >
-                        <i className="pi pi-calendar" />
+                        <Calendar size={16} />
                       </div>
                       <h3 className="vessel-completion-step__title">
                         Programar primeira viagem
@@ -145,7 +146,7 @@ export function VesselCreateSuccess({
                         onClick={onScheduleTrip}
                       >
                         <span>Começar</span>
-                        <i className="pi pi-arrow-right" aria-hidden="true" />
+                        <ArrowRight size={14} aria-hidden="true" />
                       </button>
                     </article>
                   </div>

@@ -1,4 +1,5 @@
 import type { ChangeEvent } from "react";
+import { Users } from "lucide-react";
 import { Alert, Input, SectionCard } from "../../../../components";
 import { type VesselFieldErrors, type VesselFieldKey, type VesselFormData } from "../form";
 
@@ -28,7 +29,7 @@ export function VesselCapacity({
       <SectionCard
         title="Capacidade e acomodação"
         subtitle="Limites homologados de pessoas a bordo"
-        icon="pi-users"
+        icon={<Users />}
       >
         <div className="vessel-form-grid">
           <Input

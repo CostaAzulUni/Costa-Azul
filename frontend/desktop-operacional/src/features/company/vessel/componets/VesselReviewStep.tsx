@@ -1,3 +1,4 @@
+import { MapPin, Maximize2, Pencil, ShieldCheck, Ship, Users } from "lucide-react";
 import { Alert, Button, SectionCard } from "../../../../components";
 import { CLASSIFICATION_SOCIETY_OPTIONS, formatIsoDateBr, formatMetric, getOptionLabel, isVesselStepValid, OPERATIONAL_STATUS_OPTIONS, PROPULSION_TYPE_OPTIONS, VESSEL_FLAG_OPTIONS, VESSEL_WIZARD_STEPS, type VesselFormData } from "../form";
 
@@ -51,13 +52,13 @@ export function VesselReviewStep({
 
       <SectionCard
         title="Identificação"
-        icon="pi-compass"
+        icon={<Ship />}
         actions={
           <Button
             type="button"
             variant="ghost"
             size="sm"
-            icon="pi-pencil"
+            icon={<Pencil />}
             onClick={() => onEditStep(0)}
           >
             Editar
@@ -108,13 +109,13 @@ export function VesselReviewStep({
 
       <SectionCard
         title="Especificações"
-        icon="pi-sliders-h"
+        icon={<Maximize2 />}
         actions={
           <Button
             type="button"
             variant="ghost"
             size="sm"
-            icon="pi-pencil"
+            icon={<Pencil />}
             onClick={() => onEditStep(1)}
           >
             Editar
@@ -171,13 +172,13 @@ export function VesselReviewStep({
 
       <SectionCard
         title="Capacidade"
-        icon="pi-users"
+        icon={<Users />}
         actions={
           <Button
             type="button"
             variant="ghost"
             size="sm"
-            icon="pi-pencil"
+            icon={<Pencil />}
             onClick={() => onEditStep(2)}
           >
             Editar
@@ -208,13 +209,13 @@ export function VesselReviewStep({
 
       <SectionCard
         title="Conformidade"
-        icon="pi-shield"
+        icon={<ShieldCheck />}
         actions={
           <Button
             type="button"
             variant="ghost"
             size="sm"
-            icon="pi-pencil"
+            icon={<Pencil />}
             onClick={() => onEditStep(3)}
           >
             Editar
@@ -248,13 +249,13 @@ export function VesselReviewStep({
 
       <SectionCard
         title="Base e documentos"
-        icon="pi-map-marker"
+        icon={<MapPin />}
         actions={
           <Button
             type="button"
             variant="ghost"
             size="sm"
-            icon="pi-pencil"
+            icon={<Pencil />}
             onClick={() => onEditStep(4)}
           >
             Editar

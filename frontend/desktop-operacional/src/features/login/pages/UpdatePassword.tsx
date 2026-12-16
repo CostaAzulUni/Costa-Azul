@@ -1,8 +1,8 @@
 import { useState, type FormEvent } from "react";
+import { CircleCheck } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import { AUTH_PATHS } from "../../../routes/paths";
 import { changePassword } from "../../../services/passwordRecovery";
-import checkmarkIcon from "../assets/checkmark-circle-outline.svg";
 import { AuthButton } from "../components/AuthButton";
 import { AuthCard, AuthHeader } from "../components/AuthCard";
 import { AuthErrorMessage } from "../components/AuthErrorMessage";
@@ -187,7 +187,7 @@ export function UpdatePassword() {
         <AuthButton
           type="submit"
           disabled={isSubmitting}
-          icon={<img src={checkmarkIcon} alt="" width={24} height={24} />}
+          icon={<CircleCheck size={24} />}
           iconPosition="right"
         >
           {isSubmitting ? "Atualizando..." : "Atualizar senha"}

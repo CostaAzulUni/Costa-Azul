@@ -1,5 +1,15 @@
 
 import { useMemo, useState } from "react";
+import {
+  Briefcase,
+  Compass,
+  CreditCard,
+  KeyRound,
+  LayoutGrid,
+  Settings,
+  Ship,
+  Users,
+} from "lucide-react";
 import { Outlet, useLocation, useNavigate } from "react-router-dom";
 
 import {
@@ -11,42 +21,6 @@ import { AUTH_PATHS } from "../../routes/paths";
 import { getRoles, logout } from "../../services/auth";
 
 import "./CompanyLayout.css";
-
-/** Ícone de embarcação (IoBoatOutline) alinhado ao Figma  */
-function BoatIcon() {
-  return (
-    <svg
-      width="20"
-      height="20"
-      viewBox="0 0 512 512"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      aria-hidden="true"
-    >
-      <path
-        d="M434.05 278.4L271.36 221.46C261.42 217.98 250.58 217.98 240.64 221.46L77.95 278.4C67.7 281.99 61.96 292.88 64.79 303.36L96 416C144 432 200 448 256 448C312 448 368 432 416 416L447.21 303.36C450.04 292.88 444.3 281.99 434.05 278.4Z"
-        stroke="currentColor"
-        strokeWidth="34"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M128 260V160C128 142.33 142.33 128 160 128H352C369.67 128 384 142.33 384 160V260"
-        stroke="currentColor"
-        strokeWidth="34"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M216 128V80C216 71.16 223.16 64 232 64H280C288.84 64 296 71.16 296 80V128"
-        stroke="currentColor"
-        strokeWidth="34"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
 
 function resolveActiveSidebarId(pathname: string, hash: string): string | undefined {
   if (pathname.startsWith("/dashboard")) {
@@ -108,7 +82,7 @@ export function CompanyLayout() {
           {
             id: "dashboard",
             label: "Dashboard",
-            icon: "pi-th-large",
+            icon: <LayoutGrid />,
             to: "/dashboard",
           },
         ],
@@ -120,7 +94,7 @@ export function CompanyLayout() {
           {
             id: "fleet",
             label: "Frota e Viagens",
-            icon: <BoatIcon />,
+            icon: <Ship />,
             children: [
               { id: "fleet-vessels", label: "Navios", to: "/vessel" },
               { id: "fleet-decks", label: "Conveses", to: "/vessel#conveses" },
@@ -133,7 +107,7 @@ export function CompanyLayout() {
           {
             id: "operations",
             label: "Operações",
-            icon: "pi-compass",
+            icon: <Compass />,
             children: [
               { id: "operations-map", label: "Mapa em tempo real" },
               { id: "operations-stock", label: "Estoque" },
@@ -144,7 +118,7 @@ export function CompanyLayout() {
           {
             id: "commercial",
             label: "Comercial",
-            icon: "pi-briefcase",
+            icon: <Briefcase />,
             children: [
               { id: "commercial-products", label: "Produtos" },
               { id: "commercial-services", label: "Serviços" },
@@ -155,7 +129,7 @@ export function CompanyLayout() {
           {
             id: "people",
             label: "Pessoas",
-            icon: "pi-users",
+            icon: <Users />,
             children: [
               { id: "people-passengers", label: "Passageiros" },
               { id: "people-crew", label: "Tripulação", to: "/crew" },
@@ -165,7 +139,7 @@ export function CompanyLayout() {
           {
             id: "financial",
             label: "Financeiro",
-            icon: "pi-credit-card",
+            icon: <CreditCard />,
             children: [
               { id: "financial-overview", label: "Visão geral", to: "/finance" },
               { id: "financial-transactions", label: "Transações", to: "/finance#transacoes" },
@@ -184,7 +158,7 @@ export function CompanyLayout() {
           {
             id: "access",
             label: "Acesso",
-            icon: "pi-key",
+            icon: <KeyRound />,
             children: [
               { id: "access-profiles", label: "Perfis e permissões" },
               { id: "access-sessions", label: "Sessões" },
@@ -193,7 +167,7 @@ export function CompanyLayout() {
           {
             id: "settings",
             label: "Configurações",
-            icon: "pi-cog",
+            icon: <Settings />,
             children: [
               { id: "settings-general", label: "Geral", to: "/settings" },
               { id: "settings-notifications", label: "Notificações", to: "/settings#notificacoes" },

@@ -1,3 +1,4 @@
+import { BedDouble, LifeBuoy, Pencil, Users } from "lucide-react";
 import {
   Alert,
   Badge,
@@ -46,18 +47,19 @@ export function VesselCapacityTab({
       <div className="vessel-details-kpis-row">
         <KPI
           label="Passageiros (máx.)"
-          icon="pi-users"
+          icon={<Users />}
           value={formatMetric(vessel.maxPassengerCapacity)}
           detailText="Capacidade máxima certificada"
         />
         <KPI
           label="Tripulação (máx.)"
-          icon="pi-id-card"
+          icon={<Users />}
           value={formatMetric(vessel.maxCrewCapacity)}
           detailText="Dotação máxima operacional"
         />
         <KPI
           label="Total de cabines"
+          icon={<BedDouble />}
           value={String(vessel.cabinCount ?? 0)}
           highlightText="Automático"
           highlightTone="info"
@@ -65,7 +67,7 @@ export function VesselCapacityTab({
         />
         <KPI
           label="Salvatagem"
-          icon="pi-shield"
+          icon={<LifeBuoy />}
           value={formatMetric(vessel.lifeboatTotalCapacity)}
           detailText="Capacidade total de botes e balsas"
         />
@@ -75,7 +77,7 @@ export function VesselCapacityTab({
         <div className="vessel-details-main-col">
           <SectionCard
             title="Capacidade e lotação"
-            icon="pi-users"
+            icon={<Users />}
             subtitle="Limites operacionais e de segurança cadastrados para a embarcação."
             className={
               isEditing ? "vessel-details-card--editing" : undefined
@@ -86,7 +88,7 @@ export function VesselCapacityTab({
                   type="button"
                   variant="ghost"
                   size="sm"
-                  icon="pi-pencil"
+                  icon={<Pencil />}
                   onClick={() => onStartEdit("capacidade")}
                 >
                   Editar
@@ -200,11 +202,11 @@ export function VesselCapacityTab({
           <SectionCard
             title="Cabines por categoria"
             subtitle="Distribuição calculada a partir das cabines cadastradas nos conveses."
-            icon="pi-th-large"
+            icon={<BedDouble />}
           >
             <EmptyState
               compact
-              icon="pi-th-large"
+              icon={<BedDouble />}
               title="Nenhuma cabine cadastrada nos conveses"
               description="O detalhamento por categoria (Interna, Externa, Varanda, Suíte e Acessível) não possui registros porque a embarcação ainda possui 0 cabines cadastradas na API."
             />
@@ -212,7 +214,7 @@ export function VesselCapacityTab({
         </div>
 
         <aside className="vessel-details-side-col">
-          <SectionCard title="Cobertura de salvatagem" icon="pi-shield">
+          <SectionCard title="Cobertura de salvatagem" icon={<LifeBuoy />}>
             <div className="vessel-details-kv-list">
               <div className="vessel-details-kv-row">
                 <span>Lotação máxima (pass. + trip.)</span>

@@ -1,3 +1,4 @@
+import { MapPin } from "lucide-react";
 import { Input, SectionCard } from "../../../../components";
 import { type VesselFieldErrors, type VesselFieldKey, type VesselFormData } from "../form";
 
@@ -16,7 +17,7 @@ export function VesselOperational({
   onFieldChange,
 }: VesselOperationalProps) {
   return (
-    <SectionCard title="Base operacional e gestão" icon="pi-map-marker">
+    <SectionCard title="Base operacional e gestão" icon={<MapPin />}>
       <div className="vessel-form-grid">
         <Input
           id="idHomePort"

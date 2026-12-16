@@ -341,24 +341,24 @@
   gap: 8px;
 }
 
-.vessel-table-compliance i {
+.vessel-table-compliance svg {
   margin-top: 2px;
-  font-size: 14px;
+  flex-shrink: 0;
 }
 
-.vessel-table-compliance--ok i {
+.vessel-table-compliance--ok svg {
   color: var(--color-success-500);
 }
 
-.vessel-table-compliance--warning i {
+.vessel-table-compliance--warning svg {
   color: var(--color-warning-500);
 }
 
-.vessel-table-compliance--error i {
+.vessel-table-compliance--error svg {
   color: var(--color-error-500);
 }
 
-.vessel-table-compliance--neutral i {
+.vessel-table-compliance--neutral svg {
   color: var(--color-gray-400);
 }
 
@@ -420,9 +420,18 @@
   color: var(--color-gray-600);
 }
 
-.vessel-fleet-loading i {
-  font-size: 20px;
+@keyframes vessel-icon-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.vessel-fleet-loading svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
   color: var(--color-primary-500);
+  animation: vessel-icon-spin 1s linear infinite;
 }
 
 .vessel-fleet-empty-wrapper {

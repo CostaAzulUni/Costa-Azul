@@ -36,8 +36,16 @@
 }
 
 .ui-toast__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   flex-shrink: 0;
   font-size: 18px;
+}
+
+.ui-toast__icon svg {
+  width: 1em;
+  height: 1em;
 }
 
 .ui-toast--success .ui-toast__icon {
@@ -93,8 +101,9 @@
   transition: color 0.15s ease, background-color 0.15s ease;
 }
 
-.ui-toast__close i {
-  font-size: 12px;
+.ui-toast__close svg {
+  width: 14px;
+  height: 14px;
 }
 
 .ui-toast__close:hover {

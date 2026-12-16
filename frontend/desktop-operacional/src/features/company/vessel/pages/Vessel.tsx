@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { Plus, RefreshCw } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { Breadcrumb, Button } from "../../../../components";
 import { listVessels, type PagedVesselResponseDTO, type VesselSummaryDTO } from "../../../../services/vesselcreate";
@@ -298,7 +299,7 @@ export function Vessel() {
               type="button"
               variant="secondary"
               size="md"
-              icon="pi-refresh"
+              icon={<RefreshCw />}
               onClick={handleRefreshFleet}
               disabled={isLoading}
             >
@@ -308,7 +309,7 @@ export function Vessel() {
               type="button"
               variant="primary"
               size="md"
-              icon="pi-plus"
+              icon={<Plus />}
               onClick={() => navigate("/vessel/create")}
             >
               Cadastrar embarcação

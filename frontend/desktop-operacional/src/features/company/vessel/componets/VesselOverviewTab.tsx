@@ -1,3 +1,13 @@
+import {
+  ArrowRight,
+  CircleCheck,
+  Clock,
+  MapPin,
+  Navigation,
+  Pencil,
+  ShieldCheck,
+  Ship,
+} from "lucide-react";
 import { Alert, Badge, Button, Input, SectionCard, Select } from "../../../../components";
 import type { VesselResponseDTO } from "../../../../services/vesselcreate";
 import { OPERATIONAL_STATUS_OPTIONS, parseNullableNumber, VESSEL_FLAG_OPTIONS, type VesselFieldErrors, type VesselFieldKey, type VesselFormData } from "../form";
@@ -54,7 +64,7 @@ export function VesselOverviewTab({
         <div className="vessel-details-main-col">
           <SectionCard
             title="Informações básicas"
-            icon="pi-compass"
+            icon={<Ship />}
             subtitle="Identificação oficial e registro marítimo da embarcação."
             className={
               isEditing ? "vessel-details-card--editing" : undefined
@@ -65,7 +75,7 @@ export function VesselOverviewTab({
                   type="button"
                   variant="ghost"
                   size="sm"
-                  icon="pi-pencil"
+                  icon={<Pencil />}
                   onClick={() => onStartEdit("visao-geral")}
                 >
                   Editar
@@ -233,7 +243,7 @@ export function VesselOverviewTab({
 
           <SectionCard
             title="Base operacional & gestão"
-            icon="pi-map-marker"
+            icon={<MapPin />}
             subtitle="Alocação portuária, terminal de referência e contato operacional."
             className={
               isEditing ? "vessel-details-card--editing" : undefined
@@ -244,7 +254,7 @@ export function VesselOverviewTab({
                   type="button"
                   variant="ghost"
                   size="sm"
-                  icon="pi-pencil"
+                  icon={<Pencil />}
                   onClick={() => onStartEdit("visao-geral")}
                 >
                   Editar
@@ -335,7 +345,7 @@ export function VesselOverviewTab({
         </div>
 
         <aside className="vessel-details-side-col">
-          <SectionCard title="Viagem em andamento" icon="pi-send">
+          <SectionCard title="Viagem em andamento" icon={<Navigation />}>
             <div className="vessel-details-side-placeholder">
               <div className="vessel-details-side-placeholder__badge">
                 <Badge tone="neutral" dot>
@@ -350,7 +360,7 @@ export function VesselOverviewTab({
             </div>
           </SectionCard>
 
-          <SectionCard title="Conformidade" icon="pi-shield">
+          <SectionCard title="Conformidade" icon={<ShieldCheck />}>
             <div className="vessel-details-kv-list">
               <div className="vessel-details-kv-row">
                 <span>Certificados válidos</span>
@@ -382,7 +392,7 @@ export function VesselOverviewTab({
                 type="button"
                 variant="ghost"
                 size="sm"
-                icon="pi-arrow-right"
+                icon={<ArrowRight />}
                 iconPosition="right"
                 onClick={() => onNavigateTab("certificacoes")}
               >
@@ -394,7 +404,7 @@ export function VesselOverviewTab({
           {readiness && (
             <SectionCard
               title="Prontidão do cadastro"
-              icon="pi-check-circle"
+              icon={<CircleCheck />}
             >
               <div className="vessel-details-readiness">
                 <div className="vessel-details-readiness__top">
@@ -427,14 +437,19 @@ export function VesselOverviewTab({
                         className="vessel-details-readiness__item"
                         onClick={() => onNavigateTab(item.targetTab)}
                       >
-                        <i
-                          className={`pi ${
-                            item.completed
-                              ? "pi-check-circle vessel-details-readiness__icon--ok"
-                              : "pi-clock vessel-details-readiness__icon--pending"
-                          }`}
-                          aria-hidden="true"
-                        />
+                        {item.completed ? (
+                          <CircleCheck
+                            size={16}
+                            className="vessel-details-readiness__icon--ok"
+                            aria-hidden="true"
+                          />
+                        ) : (
+                          <Clock
+                            size={16}
+                            className="vessel-details-readiness__icon--pending"
+                            aria-hidden="true"
+                          />
+                        )}
                         <div className="vessel-details-readiness__texts">
                           <span>{item.label}</span>
                           <small>{item.detail}</small>
