@@ -77,6 +77,7 @@ Costa-Azul/
 - `backend/api`: API e regras de negócio.
 - `frontend/mobile`: aplicativo dos passageiros.
 - `frontend/desktop-operacional`: aplicação dos módulos de Tripulação e Companhia.
+
 - `database/scripts`: scripts SQL que criam as tabelas do banco.
 - `docs`: documentação e recursos do projeto.
 - `.env.example`: modelo das configurações locais (senhas e chaves). Veja a seção 3.
@@ -153,6 +154,7 @@ docker ps --filter name=costaazul-postgres
 A coluna `STATUS` deve mostrar `Up`.
 
 > Se a porta `5432` já estiver ocupada por outro projeto, pare o outro contêiner com `docker stop <nome>` antes de subir este.
+
 
 > Os scripts só rodam quando o banco é criado pela primeira vez. Para recriar o banco do zero (**apaga os dados locais**): `docker compose down -v` e depois `docker compose up -d`.
 
